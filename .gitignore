@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.DS_Store
+_archive/
+_lab/
+
+# The full film is published only with cleared music and the re-voiced English take.
+public/film/film-en.mp4

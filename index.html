@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The Board · Smart Exchange Hub</title>
+<meta name="description" content="How six students built Smart Exchange Hub: the brief, the branch visits, the ideas we rubbed out, the build, the film and the poster." />
+<link rel="icon" href="./brand/logo.svg" />
+<link rel="preload" href="./fonts/Tabshoor.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="./fonts/Chilanka.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="./fonts/Underwood.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="./src/board.css" />
+</head>
+<body>
+  <!-- graphite grain for pencil writing -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="graphite">
+      <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="7" result="g" />
+      <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 1.7" result="m" />
+      <feComposite in="SourceGraphic" in2="m" operator="in" />
+    </filter>
+  </svg>
+
+  <header class="mast">
+    <a class="id" href="story.html"><img src="./brand/logo.svg" alt="Smart Exchange Hub" width="46" height="21" /><span>SMART EXCHANGE HUB<br />POSTER DAY</span></a>
+    <span class="mid">01 DEC 2026 — CAPSTONE EXHIBIT</span>
+    <div class="right"><button data-draw aria-pressed="false">draw</button><button data-sound aria-pressed="false">sound off</button><button class="index" data-index aria-expanded="false">index</button></div>
+  </header>
+  <div class="curtain" data-curtain><i></i><i></i><i></i><i></i><nav data-nav aria-label="Chapters"></nav></div>
+  <nav class="walk" aria-label="Walk the board">
+    <button data-prev aria-label="Previous chapter">←</button>
+    <span class="now" data-chapter aria-live="polite">the napkin</span>
+    <button data-next aria-label="Next chapter">→</button>
+    <button data-whole>whole board</button>
+  </nav>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="drawbar" data-drawbar hidden>
+    <span>draw on the napkin</span>
+    <button class="on" data-inkc="biro" aria-label="Blue biro"><i style="background:#26307a"></i></button>
+    <button data-inkc="felt" aria-label="Red felt tip"><i style="background:#c0233f"></i></button>
+    <button data-inkc="crayon" aria-label="Yellow crayon"><i style="background:#e7b21f"></i></button>
+    <button data-undo>undo</button><button data-wipe>clear</button>
+  </div>
+  <div class="notes" data-notespanel hidden>
+    <div class="notes-head"><span>leave us a note</span><button data-notesclose>close</button></div>
+    <div data-giscus></div>
+  </div>
+  <div class="wash" data-wash aria-hidden="true"></div>
+
+  <!-- first thing a visitor from the QR code sees: the team, painted live -->
+  <div class="gate" data-gate role="dialog" aria-modal="true" aria-labelledby="gate-title">
+    <div class="gate-paint" data-paint aria-hidden="true"></div>
+    <div class="gate-shade" aria-hidden="true"></div>
+    <div class="gate-title">
+      <p class="gate-kicker">Capstone II — City Exchange — poster day, 1 Dec 2026</p>
+      <h1 id="gate-title">how six of us built <b>Smart Exchange Hub</b></h1>
+      <p class="gate-sub">one record for every company on the WPS desk. from a shelf of paper to one list.</p>
+    </div>
+    <div class="gate-options" aria-label="How would you like to see it?">
+      <p class="gate-ask">pick one</p>
+      <button class="opt" data-choose="film"><span class="t">watch the film first</span><span class="d">2:21, sound on</span></button>
+      <button class="opt" data-choose="auto"><span class="t">play the board like a film</span><span class="d">sit back, it scrolls itself</span></button>
+      <button class="opt" data-choose="walk"><span class="t">walk it myself</span><span class="d">scroll, drag, tap the index</span></button>
+    </div>
+    <p class="gate-foot" data-paintnote>painting the team… <span>(p5.brush, live)</span></p>
+  </div>
+
+  <!-- the film, full screen, in either language -->
+  <div class="cinema" data-cinema role="dialog" aria-modal="true" aria-label="The film">
+    <div class="cinema-bar">
+      <span>the film — 2:21</span>
+      <span class="cinema-lang">English · Arabic subtitles</span>
+      <button class="cinema-close" data-cinema-close>close</button>
+    </div>
+    <video data-cinema-video playsinline controls preload="none" poster="./film/poster.jpg"></video>
+    <div class="cinema-next" data-cinema-next><p>that's the film.</p><button data-choose="auto">now play the board</button><button class="ghost" data-choose="walk">walk it myself</button></div>
+  </div>
+
+  <!-- film mode controls -->
+  <div class="auto" data-auto hidden>
+    <button data-auto-toggle aria-label="Pause">❚❚</button>
+    <span data-auto-label>playing the board</span>
+    <button data-auto-speed aria-label="Speed">1x</button>
+    <button data-auto-stop>take over</button>
+  </div>
+
+  <section class="room" data-room>
+    <div class="viewport" data-viewport>
+      <div class="board" data-board>
+        <div class="emboss" aria-hidden="true"></div>
+        <div class="items" data-items></div>
+        <svg class="thread" data-thread aria-hidden="true"></svg>
+      </div>
+      <div class="end" data-end>
+        <div class="card">
+          <canvas class="stamp3d" data-stamp3d width="220" height="220" aria-label="A 3D rubber stamp. Drag to spin it." role="img"></canvas>
+          <h2>That's the napkin.</h2>
+          <p>six of us, one record, from the first visit to poster day.</p>
+          <div class="row">
+            <button data-press>press the stamp</button>
+            <button data-watch>watch the film</button>
+            <button class="ghost" data-notes>leave a note</button>
+            <button class="ghost" data-restart>back to the start</button>
+            <button class="ghost" data-endindex>open the index</button>
+            <a href="story.html">the story →</a>
+          </div>
+        </div>
+      </div>
+      <div class="intro" data-intro>
+        <div class="card">
+          <h1>how six of us built<br /><b>Smart Exchange Hub</b></h1>
+          <p>Capstone II · Oct – Dec 2026 · scroll to follow the thread · turn the sound on</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <p class="progress" aria-hidden="true"><span data-progress></span></p>
+
+  <noscript><p style="padding:40px;color:#fff">This page walks a sketch board as you scroll. It needs JavaScript.</p></noscript>
+  <script type="module" src="./src/board.js"></script>
+</body>
+</html>

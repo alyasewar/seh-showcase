@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Smart Exchange Hub</title>
+<meta name="description" content="One provable record for every company on City Exchange's WPS desk. A Capstone II student project on synthetic data." />
+<link rel="icon" href="./brand/logo.svg" />
+<link rel="preload" href="./fonts/CabinetGrotesk-Extrabold.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="./src/v2.css" />
+</head>
+<body class="loading">
+
+<div class="veil" data-veil aria-hidden="true"><span class="veil-count mono" data-veilcount>0</span></div>
+
+<header class="bar">
+  <a class="brand" href="#top"><img src="./brand/logo.svg" alt="" width="40" height="18" /><span>Smart Exchange Hub</span></a>
+  <nav>
+    <a href="#hub">The hub</a>
+    <a href="#desk">The desk</a>
+    <a class="cta" href="#film">Watch the film</a>
+  </nav>
+</header>
+
+<canvas class="gl" data-gl aria-hidden="true"></canvas>
+
+<main id="top">
+  <!-- THE STAGE: the documents tell the story while these lines scroll past -->
+  <section class="stage" data-stage>
+    <div class="act act-hero" data-act="0">
+      <p class="eyebrow mono">Capstone II · Higher Colleges of Technology · with City Exchange</p>
+      <h1 class="mega"><span class="w">Smart</span> <span class="w">Exchange</span> <span class="w">Hub</span></h1>
+      <p class="lede">One provable record for every company on the WPS desk.</p>
+      <p class="hint mono">Scroll</p>
+    </div>
+
+    <div class="act act-left" data-act="1">
+      <h2 class="big">Scattered.</h2>
+      <p class="side">A company's file lives in paper folders, a phone's chat history and somebody's memory of a promise made on the last shift.</p>
+    </div>
+
+    <div class="act act-right" data-act="2">
+      <h2 class="big">Then one<br />expires.</h2>
+      <p class="side">Nobody is warned before a trade licence runs out. On salary day, the workers wait.</p>
+    </div>
+
+    <div class="act act-left" data-act="3">
+      <h2 class="big">One<br />record.</h2>
+      <p class="side">The hub gathers every document into one company record, reads it to pre-fill the fields a person confirms, and drafts the notice 30 days before anything expires.</p>
+    </div>
+
+    <div class="act act-right" data-act="4">
+      <h2 class="big">Proved,<br />step by step.</h2>
+      <ol class="steps mono">
+        <li><b>01</b> Prepared</li>
+        <li><b>02</b> Reviewed</li>
+        <li><b>03</b> Countersigned</li>
+        <li><b>04</b> Handed over</li>
+      </ol>
+      <p class="side">Four fixed steps, four different people. Every file carries a SHA-256 fingerprint; every action is in the audit log.</p>
+    </div>
+  </section>
+
+  <!-- THE HUB: horizontal gallery -->
+  <section class="hub" id="hub" data-hub>
+    <div class="hub-pin">
+      <div class="hub-head">
+        <p class="eyebrow mono">Inside the hub</p>
+        <h2 class="big">The real screens.</h2>
+      </div>
+      <div class="rail" data-rail>
+        <figure class="shot"><div class="shot-img"><img src="./hub/today.webp" alt="The Today screen" loading="lazy" /></div><figcaption><b>01</b><span><strong>Today.</strong> One to-do list for the whole shift. Real counts, late items first.</span></figcaption></figure>
+        <figure class="shot"><div class="shot-img"><img src="./hub/notice-open.webp" alt="An expiry notice" loading="lazy" /></div><figcaption><b>02</b><span><strong>Expiry notice.</strong> Drafted 30 days ahead. A person sends it.</span></figcaption></figure>
+        <figure class="shot"><div class="shot-img"><img src="./hub/case-sighted.webp" alt="A re-KYC case" loading="lazy" /></div><figcaption><b>03</b><span><strong>Re-KYC case.</strong> A fingerprint on every file. The original is sighted.</span></figcaption></figure>
+        <figure class="shot"><div class="shot-img"><img src="./hub/approved.webp" alt="A countersigned case" loading="lazy" /></div><figcaption><b>04</b><span><strong>Countersigned.</strong> The preparer never approves their own case.</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section class="results" data-results>
+    <p class="eyebrow mono">Tested</p>
+    <div class="nums">
+      <div><span class="n" data-count="345">0</span><span class="l">automated test runs passed</span></div>
+      <div><span class="n">0</span><span class="l">failed</span></div>
+      <div><span class="n" data-count="9">0</span><span class="l">of 9 TLA+ model profiles as expected</span></div>
+    </div>
+    <p class="side wide">Synthetic data only. The layer reads SYMEX through a stand-in and never writes to it; an automated check enforces that boundary.</p>
+  </section>
+
+  <!-- THE DESK -->
+  <section class="desk" id="desk" data-desk>
+    <canvas class="desk-gl" data-deskgl aria-label="A 3D capture of a City Exchange branch desk. Drag to look around." role="img"></canvas>
+    <div class="desk-copy">
+      <p class="eyebrow mono">A City Exchange branch desk · captured on a phone</p>
+      <h2 class="big">Where it<br />happens.</h2>
+      <p class="mono drag" data-hint>Drag to look around</p>
+    </div>
+    <div class="tags" aria-hidden="true">
+      <span class="tag" data-tag="screen">Core system screen · blanked for privacy</span>
+      <span class="tag" data-tag="tray">Printer · paper copies</span>
+      <span class="tag" data-tag="phone">Desk phone</span>
+    </div>
+  </section>
+
+  <!-- THE FILM -->
+  <section class="film" id="film" data-film>
+    <div class="film-head">
+      <h2 class="mega film-title">The film</h2>
+      <p class="lang mono">English · Arabic subtitles</p>
+    </div>
+    <div class="player" data-player>
+      <video data-video src="./film/film-en.mp4" poster="./film/poster.jpg" playsinline preload="metadata"></video>
+      <button class="play" data-play aria-label="Play the film with sound"><span></span></button>
+    </div>
+    <p class="side">2:21. A licence expires and salaries stop. The tape rewinds 30 days, and this time the hub sends the notice.</p>
+  </section>
+
+  <!-- CREDITS -->
+  <footer class="credits">
+    <dl>
+      <div><dt>Data Science</dt><dd>Alya Suleiman Sewar</dd></div>
+      <div><dt>Security Forensics</dt><dd>Hessa Ali Alkhateri</dd></div>
+      <div><dt>Security Forensics</dt><dd>Maitha Waleed Almuharrami</dd></div>
+      <div><dt>App Development</dt><dd>Maryam Mohammed Alfarsi</dd></div>
+      <div><dt>Security Forensics</dt><dd>Meera Abdulla Alshamsi</dd></div>
+      <div><dt>App Development</dt><dd>Sara Mohammed Alfarsi</dd></div>
+      <div class="gap"><dt>Supervisor</dt><dd>Dr. Zakea Ilagure</dd></div>
+      <div><dt>With thanks to</dt><dd>City Exchange and its team</dd></div>
+    </dl>
+    <p class="mono fine">CIS 4923 · Capstone II · Higher Colleges of Technology. A student prototype; every name and record inside the hub is synthetic.</p>
+    <p class="end mega">Smart Exchange Hub</p>
+  </footer>
+</main>
+
+<script type="module" src="./src/v2.js"></script>
+</body>
+</html>
