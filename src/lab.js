@@ -67,3 +67,5 @@ ScrollTrigger.create({ trigger: sheet, start: "top bottom", end: "bottom bottom"
 ScrollTrigger.create({ trigger: sheet, start: "top 40%", once: true, onEnter: () => {
   gsap.timeline().to("[data-toast]", { y: 0, duration: 0.6, ease: "back.out(1.6)" }).to("[data-toast]", { y: "140%", duration: 0.5, ease: "power2.in", delay: 3.2 });
 } });
+
+document.querySelector("[data-top]")?.addEventListener("click", (e) => { e.preventDefault(); scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }); });

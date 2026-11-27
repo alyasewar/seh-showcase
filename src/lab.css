@@ -104,3 +104,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .play { width: 130px; height: 130px; }
 }
 @media (prefers-reduced-motion: reduce) { .play, .modes button { transition: none; } }
+
+/* ── the end of the sample ── */
+.sample-end { padding: 90px max(24px, 6vw) 110px; background: var(--red); color: var(--paper); font-family: var(--mono); }
+.sample-end .se-k { margin: 0 0 18px; font-size: 12px; letter-spacing: .14em; }
+.sample-end h2 { margin: 0 0 18px; font-weight: 400; font-size: clamp(26px, 4vw, 48px); line-height: 1.1; max-width: 22ch; }
+.sample-end p { max-width: 60ch; font-family: var(--mono2); font-size: 15px; line-height: 1.6; }
+.se-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.se-links a { color: var(--paper); text-decoration: none; border: 1.5px solid var(--paper); padding: 10px 16px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+.se-links a:hover { background: var(--paper); color: var(--red); }
