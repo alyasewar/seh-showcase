@@ -661,7 +661,7 @@ function controls() {
     lenis?.stop();
     gate.querySelector(".opt").focus({ preventScroll: true });
     const note = $("[data-paintnote]"), paint = $("[data-paint]");
-    const painter = paintCover(paint, "./board/cover-team.webp", { onProgress: (k) => paint.style.setProperty("--under", (0.12 + 0.5 * Math.min(1, k * 1.6)).toFixed(3)), onDone: () => (note.innerHTML = "the team, painted live <span>(p5.brush)</span>") });
+    const painter = paintCover(paint, "./board/cover-strokes.bin", { onProgress: (k) => paint.style.setProperty("--under", (0.55 * Math.max(0, 1 - k * 2.2)).toFixed(3)), onDone: () => (note.innerHTML = "the team, painted in 45,730 strokes <span>(after Hertzmann, 1998)</span>") });
     // the painting leans a little towards the pointer
     gate.addEventListener("pointermove", (e) => { const x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5; paint.style.transform = `scale(1.04) translate(${x * -14}px, ${y * -10}px)`; });
     $$("[data-choose]", gate).forEach((btn) => btn.addEventListener("click", () => setTimeout(() => painter.destroy(), 500), { once: true }));
