@@ -241,7 +241,7 @@ async function startDesk() {
   const c = $("[data-deskgl]");
   const r = new THREE.WebGLRenderer({ canvas: c, antialias: false });
   r.setPixelRatio(Math.min(1.75, devicePixelRatio));
-  r.setClearColor(0x04060b);
+  r.setClearColor(0x140f0b);
   const sc = new THREE.Scene();
   const cam = new THREE.PerspectiveCamera(46, 1, 0.01, 100);
   cam.up.set(0, -1, 0); // the phone capture has y pointing down
