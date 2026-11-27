@@ -301,6 +301,13 @@ body.drawing .viewport { cursor: crosshair; touch-action: none; }
 /* the film's place, until the new cut is published */
 .film-soon { position: absolute; inset: auto 16px 16px; margin: 0; padding: 10px 14px; background: var(--paper); color: var(--ink); font-family: "Biro", cursive; font-size: 20px; border-radius: 10px; z-index: 3; }
 
+/* phones: a vertical swipe always scrolls the board, even when it starts on a note, the slider or the stamp;
+   sideways drags still move them */
+@media (pointer: coarse) {
+  .pile .n, .compare .cmp, .stamp3d { touch-action: pan-y; }
+  .viewport { height: 100svh; }
+}
+
 /* a scrapped poster version */
 .pin.scrap img { filter: grayscale(.35) contrast(.95); }
 .pin.scrap::after { content: "SCRAPPED"; position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%) rotate(-14deg); font-family: "Head", sans-serif; font-size: 40px; color: var(--felt); border: 5px solid var(--felt); padding: 4px 14px 0; border-radius: 6px; opacity: .85; background: rgba(242,237,227,.55); }

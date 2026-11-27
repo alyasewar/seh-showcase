@@ -5,9 +5,11 @@ import rough from "roughjs";
 import { BOARD, STOPS, ITEMS } from "./board-data.js";
 import { sound } from "./sound.js";
 import { paintCover } from "./cover.js";
-import { initExtras, tilt, askTilt } from "./extras.js";
+import { initExtras, tilt } from "./extras.js";
 
 gsap.registerPlugin(ScrollTrigger);
+// Phones: the address bar showing or hiding must not re-measure the scroll and make the board jump.
+ScrollTrigger.config({ ignoreMobileResize: true });
 const $ = (s, r = document) => r.querySelector(s);
 // Until the re-voiced English cut is published, a missing film shows a note instead of a black box.
 const filmMissing = (v) => v.addEventListener("error", () => {
@@ -650,7 +652,6 @@ function controls() {
   const choose = (how) => {
     gsap.to(gate, { autoAlpha: 0, duration: 0.35, onComplete: () => (gate.hidden = true) });
     if (!sound.on && how !== "walk") $("[data-sound]").click(); // film people want sound
-    askTilt(); // phones: ask once, inside the tap, as iOS requires
     if (how === "film") openFilm();
     else { closeFilm(); if (how === "auto") startAuto(true); else lenis?.start(); }
   };
@@ -669,7 +670,7 @@ function controls() {
 
   $$(".pile .n").forEach((n) => {
     let p = null;
-    n.addEventListener("pointerdown", (e) => { e.stopPropagation(); n.setPointerCapture(e.pointerId); n.classList.add("held"); p = { x: e.clientX, y: e.clientY, gx: gsap.getProperty(n, "x"), gy: gsap.getProperty(n, "y") }; });
+    n.addEventListener("pointerdown", (e) => { e.stopPropagation(); if (e.pointerType !== "touch") n.setPointerCapture(e.pointerId); n.classList.add("held"); p = { x: e.clientX, y: e.clientY, gx: gsap.getProperty(n, "x"), gy: gsap.getProperty(n, "y") }; });
     n.addEventListener("pointermove", (e) => { if (!p) return; gsap.set(n, { x: p.gx + (e.clientX - p.x) / cam.s, y: p.gy + (e.clientY - p.y) / cam.s }); });
     const up = () => { if (!p) return; p = null; n.classList.remove("held"); sound.tap(); };
     n.addEventListener("pointerup", up); n.addEventListener("pointercancel", up);
