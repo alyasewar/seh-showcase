@@ -66,7 +66,8 @@ function overlay(parent, x, y, w, h, cls = "rough") {
   return s;
 }
 // a felt-tip highlighter scribble across a box: zigzag strokes, slightly wet
-const FELT = ["#f2c230", "#e0507a", "#6f9fe8", "#f08a3a"];
+// Napkin system: the marker highlight is always the one yellow
+const FELT = ["#f2c230", "#f2c230", "#f2c230", "#f2c230"];
 const INK_OF = { "#f2c230": "y", "#e0507a": "p", "#6f9fe8": "b", "#f08a3a": "o" };
 function hatch(w, h, color) {
   return roughPaths(gen.rectangle(4, h * 0.16, w - 8, h * 0.72, { stroke: "none", fill: color, fillStyle: "zigzag", hachureAngle: -62, hachureGap: Math.max(5, h * 0.12), fillWeight: Math.max(3, h * 0.13), roughness: 2.2, bowing: 2 }), { stroke: color, width: Math.max(3, h * 0.13), opacity: 0.72 });
@@ -652,9 +653,11 @@ function controls() {
     lenis?.stop();
     gate.querySelector(".opt").focus({ preventScroll: true });
     const note = $("[data-paintnote]"), paint = $("[data-paint]");
-    const painter = paintCover(paint, "./board/cover-strokes.bin", { onProgress: (k) => paint.style.setProperty("--under", (0.55 * Math.max(0, 1 - k * 2.2)).toFixed(3)), onDone: () => (note.innerHTML = "the team, painted in 45,730 strokes <span>(after Hertzmann, 1998)</span>") });
-    // the painting leans a little towards the pointer
-    gate.addEventListener("pointermove", (e) => { const x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5; paint.style.transform = `scale(1.04) translate(${x * -14}px, ${y * -10}px)`; });
+    // the drawing sits right of the title on wide screens, above it on phones
+    const box = (w, h) => (w > 760 ? { x: w * 0.36, y: 70, w: w * 0.62, h: h - 130 } : { x: 8, y: 50, w: w - 16, h: h * 0.34 });
+    const painter = paintCover(paint, "./board/cover-sketch.json", { box, onDone: () => (note.textContent = "the team's table, drawn live with p5.brush") });
+    // the drawing drifts a little towards the pointer
+    gate.addEventListener("pointermove", (e) => { const x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5; paint.style.transform = `translate(${x * -10}px, ${y * -8}px)`; });
     $$("[data-choose]", gate).forEach((btn) => btn.addEventListener("click", () => setTimeout(() => painter.destroy(), 500), { once: true }));
   }
   $("[data-endindex]").addEventListener("click", () => toggle(true));

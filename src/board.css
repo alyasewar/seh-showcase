@@ -198,40 +198,40 @@ body { font-family: "Biro", cursive; }
 /* a short paper wash covers jumps from the index and the arrows */
 .wash { position: fixed; inset: 0; z-index: 35; background: var(--paper); opacity: 0; visibility: hidden; pointer-events: none; }
 
-/* ── entry gate: the team, painted live ── */
-.gate { position: fixed; inset: 0; z-index: 60; overflow: hidden; background: var(--paper); }
+/* ── entry gate: paper, a pen drawing, small type (Napkin system) ── */
+.gate { position: fixed; inset: 0; z-index: 60; overflow: hidden; background: #f3efe6; color: #22201c; font-family: "Switzer", "Helvetica Neue", Arial, sans-serif; }
 .gate[hidden] { display: none; }
-.gate-paint { position: absolute; inset: 0; z-index: 0; isolation: isolate; transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
-.gate-paint::before { content: ""; position: absolute; inset: 0; background: url("../board/cover-team.webp") center / cover; filter: grayscale(1) sepia(.35) contrast(1.15) brightness(1.18); opacity: var(--under, .55); z-index: 1; pointer-events: none; mix-blend-mode: multiply; }
-.gate-paint canvas { position: relative; display: block; }
-.gate-shade { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(120% 90% at 30% 40%, transparent 55%, rgba(60,45,30,.35)); }
-.gate-title { position: absolute; left: clamp(16px, 5vw, 70px); top: clamp(70px, 9vh, 110px); max-width: min(620px, 88vw); background: var(--paper) url("../board/board.webp") 0 0 / 600px; padding: 26px 34px 24px; transform: rotate(-2deg); box-shadow: 0 30px 60px -10px rgba(40,25,10,.45);
-  clip-path: polygon(0 3%, 6% 0, 18% 2%, 33% 0, 49% 3%, 66% 0, 82% 2%, 100% 0, 99% 30%, 100% 62%, 98% 100%, 80% 97%, 61% 100%, 42% 97%, 24% 100%, 8% 97%, 0 100%, 1% 55%); }
-.gate-kicker { margin: 0 0 10px; font-family: "Underwood", monospace; font-size: 14px; color: #6d685f; }
-.gate h1 { margin: 0; font-family: "Biro", cursive; font-weight: 400; font-size: clamp(40px, 6.4vw, 92px); line-height: .98; color: var(--biro); }
-.gate h1 b { font-family: "Head", sans-serif; text-transform: uppercase; font-weight: 400; color: var(--ink); background: linear-gradient(100deg, transparent 1%, rgba(242,194,48,.8) 2% 98%, transparent 99%) no-repeat 0 72% / 100% 50%; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-.gate-sub { margin: 14px 0 0; font-family: "Biro", cursive; font-size: clamp(18px, 1.8vw, 24px); color: var(--pencil); }
-.gate-options { position: absolute; right: clamp(16px, 5vw, 80px); bottom: clamp(70px, 10vh, 110px); display: grid; gap: 14px; width: min(380px, 88vw); }
-.gate-ask { justify-self: start; margin: 0 0 2px; padding: 0 12px; font-family: "Biro", cursive; font-size: 30px; color: var(--paper); background: var(--ink); border-radius: 6px; transform: rotate(-3deg); }
-.opt { position: relative; display: grid; text-align: left; padding: 18px 22px 16px; border: 0; cursor: pointer; color: var(--biro); box-shadow: 0 2px 2px rgba(0,0,0,.1), 0 18px 24px -10px rgba(0,0,0,.5); transition: transform .3s cubic-bezier(.3,1.6,.5,1), box-shadow .3s; }
-.opt:nth-of-type(1) { background: #fbe48a; transform: rotate(-2.5deg); }
-.opt:nth-of-type(2) { background: #f9cbc0; transform: rotate(1.8deg) translateX(-14px); }
-.opt:nth-of-type(3) { background: #d4e3fb; transform: rotate(-1deg) translateX(10px); }
-.opt::before { content: ""; position: absolute; left: 50%; top: -11px; width: 24px; height: 24px; margin-left: -12px; border-radius: 50%; background: radial-gradient(circle at 34% 30%, #ffb3a6 0 12%, #d33a30 28%, #8e1c14 72%); box-shadow: 0 8px 8px -2px rgba(0,0,0,.4); }
-.opt:hover, .opt:focus-visible { transform: rotate(0deg) translateY(-6px) scale(1.03); box-shadow: 0 2px 2px rgba(0,0,0,.1), 0 30px 34px -12px rgba(0,0,0,.55); outline: none; }
-.opt .t { font-family: "Head", sans-serif; text-transform: uppercase; font-size: clamp(20px, 2.1vw, 26px); color: var(--ink); }
-.opt .d { font-family: "Biro", cursive; font-size: 19px; }
-.gate-foot { position: absolute; left: clamp(16px, 5vw, 70px); bottom: 18px; margin: 0; font-family: "Underwood", monospace; font-size: 13px; color: var(--ink); background: rgba(242,237,227,.85); padding: 6px 10px; }
-.gate-foot span { opacity: .6; }
-@media (max-width: 700px) {
-  .gate-title { top: 18px; padding: 18px 20px 16px; }
-  .gate-sub { display: none; }
-  .gate-options { left: 16px; right: 16px; width: auto; bottom: 54px; gap: 10px; }
-  .opt { padding: 12px 16px 10px; }
-  .gate-ask { font-size: 24px; }
-  .gate-foot span { display: none; }
-  .gate-foot { bottom: 12px; font-size: 11px; }
-  .gate-options { bottom: 48px; }
+.gate-paint { position: absolute; inset: 0; z-index: 0; transition: transform 1.4s cubic-bezier(.2,.7,.2,1); }
+.gate-paint canvas { display: block; }
+.gate-top, .gate-foot { position: absolute; left: 0; right: 0; z-index: 2; display: flex; justify-content: space-between; gap: 16px; padding: 20px max(24px, 3vw);
+  font-family: "Underwood", "Courier New", monospace; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: #5e5a52; }
+.gate-top { top: 0; border-bottom: 1px solid #d6cebf; margin: 0 max(24px, 3vw); padding-left: 0; padding-right: 0; }
+.gate-foot { bottom: 0; }
+.gate-title { position: absolute; z-index: 2; left: max(24px, 3vw); bottom: 96px; width: min(440px, 36vw); }
+.gate-hand { margin: 0 0 4px; font-family: "Biro", cursive; font-size: 28px; line-height: 1.2; color: #26307a; transform: rotate(-1.5deg); transform-origin: left; }
+.gate h1 { margin: 0; font-family: "Head", "Arial Narrow", sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(44px, 5.4vw, 84px); line-height: .92; letter-spacing: .01em; color: #22201c; }
+.gate h1 mark { color: inherit; background: linear-gradient(100deg, transparent 2%, #f2c230 3% 97%, transparent 98%) no-repeat 0 70% / 100% 28%; padding: 0 .04em; }
+.gate-sub { margin: 18px 0 0; font-size: 17px; line-height: 1.55; color: #5e5a52; max-width: 36ch; }
+.gate-options { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.opt { display: inline-flex; align-items: baseline; gap: 8px; padding: 12px 18px; border-radius: 999px; border: 1.5px solid #22201c; background: transparent; color: #22201c;
+  font: 550 15px/1 "Switzer", "Helvetica Neue", Arial, sans-serif; cursor: pointer; transition: background .2s, transform .2s; }
+.opt span { font-family: "Underwood", "Courier New", monospace; font-weight: 400; font-size: 12px; color: #5e5a52; }
+.opt.primary { background: #f2c230; border-color: #f2c230; }
+.opt.primary span { color: #22201c; }
+.opt:hover { transform: translateY(-2px); background: #22201c; border-color: #22201c; color: #f3efe6; }
+.opt:hover span { color: #d6cebf; }
+.opt:focus-visible { outline: 2px solid #26307a; outline-offset: 3px; }
+@media (max-width: 760px) {
+  .gate-mid { display: none; }
+  .gate-top { padding: 14px 0; font-size: 11px; }
+  .gate-title { left: 16px; right: 16px; width: auto; bottom: 56px; }
+  .gate-hand { font-size: 22px; }
+  .gate h1 { font-size: 44px; }
+  .gate-sub { font-size: 15px; margin-top: 12px; }
+  .gate-options { margin-top: 18px; }
+  .opt { padding: 11px 14px; }
+  .gate-foot { padding: 14px 16px; font-size: 10px; }
+  .gate-foot span + span { display: none; }
 }
 
 /* ── cinema ── */
@@ -365,3 +365,45 @@ body.drawing .viewport { cursor: crosshair; touch-action: none; }
 .pin.scrap::after { content: "SCRAPPED"; position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%) rotate(-14deg); font-family: "Head", sans-serif; font-size: 40px; color: var(--felt); border: 5px solid var(--felt); padding: 4px 14px 0; border-radius: 6px; opacity: .85; background: rgba(242,237,227,.55); }
 
 .curtain.open ~ .walk, .curtain.open ~ .auto { visibility: hidden; }
+
+/* ══ Napkin design system ══════════════════════════════════════════════════════════
+   Every face and colour has one job (https://claude.ai/artifact/PVuhYUFXoDRbhps54KJEpv):
+   read or tap it → Switzer · glance at it (dates, IDs, captions) → Underwood ·
+   a person wrote it → Chilanka in biro · it names a section → Tabshoor.
+   Text is ink; marker only sits behind words; felt only corrects. */
+@font-face { font-family: "Switzer"; src: url("../fonts/Switzer-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+:root {
+  --wall: #3a2d22; --wall-deep: #1d1712; --paper: #f3efe6; --paper-raised: #fbf9f4;
+  --ink: #22201c; --ink-muted: #5e5a52; --pencil: var(--ink-muted); --note-ink: #22201c;
+  --biro: #26307a; --crayon: #f2c230; --marker: #f2c230; --felt: #b3203a;
+  --f-text: "Switzer", "Helvetica Neue", Arial, sans-serif;
+  --f-label: "Underwood", "Courier New", monospace;
+  --f-hand: "Biro", "Comic Sans MS", cursive;
+  --f-display: "Head", "Arial Narrow", sans-serif;
+}
+body { font-family: var(--f-text); }
+/* read or tapped → Switzer */
+.gate-sub, .intro p, .end p, .link, .hl, .feed li b,
+.mast button, .mast .right a.product, .walk button, .walk .now, .video .cap button, .end button, .end a,
+.cinema-pin button, .cinema-controls button, .cinema-bar button, .cinema-list button, .cinema-next a, .cinema-next button,
+.auto, .auto button, .drawbar button, .notes-head button { font-family: var(--f-text); letter-spacing: 0; }
+.mast button, .mast .right a.product, .walk button, .end button, .end a, .cinema-pin button, .cinema-controls button,
+.cinema-bar button, .cinema-next button, .auto button, .drawbar button, .notes-head button, .video .cap button { font-weight: 550; }
+.hl { font-weight: 600; }
+.link { font-weight: 600; color: var(--ink); }
+.gate-sub { color: var(--ink-muted); }
+.end p { color: var(--ink); }
+/* handwriting → Chilanka; new words in biro */
+.sketch .cap, .erase .wrong { font-family: var(--f-hand); }
+.erase .right, .erase .right.blue, .erase .right.red { font-family: var(--f-hand); color: var(--biro); }
+.strip.small.red { color: var(--biro); }
+/* names a section → Tabshoor */
+.strip.big.num, .intro h1 { font-family: var(--f-display); text-transform: uppercase; color: var(--ink); }
+.walk .now { text-transform: none; font-weight: 600; }
+/* notes: text on a sticky note is always note-ink */
+.note, .pile .n, .opt, .opt .d { color: var(--note-ink); }
+/* marker is never a text colour */
+.cinema-title b, .curtain nav a b { color: rgba(243,239,230,.6); }
+.cinema-chapter, .curtain nav a:hover { color: var(--paper); }
+.cinema-list li.on button { background: rgba(243,239,230,.1); }
+.cinema { background: var(--wall-deep); }

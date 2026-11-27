@@ -47,22 +47,25 @@
   </div>
   <div class="wash" data-wash aria-hidden="true"></div>
 
-  <!-- first thing a visitor from the QR code sees: the team, painted live -->
+  <!-- first thing a visitor from the QR code sees: the team's table, drawn live in pen -->
   <div class="gate" data-gate role="dialog" aria-modal="true" aria-labelledby="gate-title">
     <div class="gate-paint" data-paint aria-hidden="true"></div>
-    <div class="gate-shade" aria-hidden="true"></div>
+    <header class="gate-top">
+      <span>Smart Exchange Hub</span>
+      <span class="gate-mid">Capstone II · City Exchange · Higher Colleges of Technology</span>
+      <span>Poster day, 1 Dec 2026</span>
+    </header>
     <div class="gate-title">
-      <p class="gate-kicker">Capstone II — City Exchange — poster day, 1 Dec 2026</p>
-      <h1 id="gate-title">how six of us built <b>Smart Exchange Hub</b></h1>
-      <p class="gate-sub">one record for every company on the WPS desk. from a shelf of paper to one list.</p>
+      <p class="gate-hand">how six of us built</p>
+      <h1 id="gate-title">Smart Exchange <mark>Hub</mark></h1>
+      <p class="gate-sub">One record for every company on the WPS desk. From a shelf of paper to one list.</p>
+      <div class="gate-options" aria-label="How would you like to see it?">
+        <button class="opt primary" data-choose="film">Watch the film <span>2:21</span></button>
+        <button class="opt" data-choose="auto">Play the board <span>it scrolls itself</span></button>
+        <button class="opt" data-choose="walk">Walk it myself <span>scroll, drag, tap</span></button>
+      </div>
     </div>
-    <div class="gate-options" aria-label="How would you like to see it?">
-      <p class="gate-ask">pick one</p>
-      <button class="opt" data-choose="film"><span class="t">watch the film first</span><span class="d">2:21, sound on</span></button>
-      <button class="opt" data-choose="auto"><span class="t">play the board like a film</span><span class="d">sit back, it scrolls itself</span></button>
-      <button class="opt" data-choose="walk"><span class="t">walk it myself</span><span class="d">scroll, drag, tap the index</span></button>
-    </div>
-    <p class="gate-foot" data-paintnote>painting the team… <span>(stroke by stroke)</span></p>
+    <footer class="gate-foot"><span data-paintnote>drawing the team's table…</span><span>synthetic data only</span></footer>
   </div>
 
   <!-- the film: a chaptered cinema that works in any orientation -->

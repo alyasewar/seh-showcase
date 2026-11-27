@@ -177,6 +177,6 @@ export const ITEMS = [
   { t: "mk", ch: "c4b", x: 3200, y: 4990, size: 34, color: "black", text: "ADR 0003 · 0004 · 0005 · 0011 · 0013" },
 
   // hand-drawn rings around the numbers that matter
-  { t: "box", ch: "c8", x: 3380, y: 2570, w: 300, h: 200 },
-  { t: "box", ch: "c8", x: 3380, y: 2870, w: 240, h: 200 },
+  { t: "box", ch: "c8", x: 3380, y: 2552, w: 250, h: 150 },
+  { t: "box", ch: "c8", x: 3380, y: 2852, w: 220, h: 150 },
 ];

@@ -1,94 +1,81 @@
-// The cover: the team photo, painted stroke by stroke.
-// tools/paint.py paints the photo offline in five layers of curved brush strokes (big washes first,
-// fine detail last) and saves them. Here they are laid down again on a canvas, each one with a
-// bristle texture, so visitors watch the painting happen. Reduced motion shows it finished at once.
+// The cover: the team's table, drawn live in pen on paper with p5.brush, the way the
+// inspiration (the p5.brush author's own studio site) draws itself on a white page.
+// tools/sketch.py traces the photo once into pen lines, dark masses to hatch and a few
+// coloured areas; here watercolour goes down first, then the pen, then the hatching.
+import p5 from "p5";
+import * as brush from "p5.brush";
 
-const PAPER = "#f2ede3";
+const PAPER = "#f3efe6", PEN = "#2b2824", HATCH = "#7a7366";
+// the washes keep the photo's colours, pulled toward the napkin palette
+const tint = (hex, k = 0.25) => {
+  const n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255;
+  const mix = (c, p) => Math.round(c * (1 - k) + p * k);
+  return `rgb(${mix(r, 243)},${mix(g, 239)},${mix(b, 230)})`;
+};
 
-async function load(src) {
-  const buf = await (await fetch(src)).arrayBuffer();
-  const v = new DataView(buf);
-  if (String.fromCharCode(v.getUint8(0), v.getUint8(1), v.getUint8(2), v.getUint8(3)) !== "SEHP") throw new Error("not a stroke file");
-  const W = v.getUint16(4, true), H = v.getUint16(6, true), L = v.getUint8(8);
-  const radii = []; for (let i = 0; i < L; i++) radii.push(v.getUint8(9 + i));
-  let o = 9 + L; const n = v.getUint32(o, true); o += 4;
-  const strokes = new Array(n);
-  for (let k = 0; k < n; k++) {
-    const layer = v.getUint8(o), r = v.getUint8(o + 1), g = v.getUint8(o + 2), b = v.getUint8(o + 3), np = v.getUint8(o + 4); o += 5;
-    const pts = new Float32Array(np * 2);
-    let x = v.getUint16(o, true), y = v.getUint16(o + 2, true); o += 4;
-    pts[0] = x; pts[1] = y;
-    for (let i = 1; i < np; i++) { x += v.getInt8(o); y += v.getInt8(o + 1); o += 2; pts[i * 2] = x; pts[i * 2 + 1] = y; }
-    strokes[k] = { layer, r, g, b, pts };
-  }
-  return { W, H, radii, strokes };
-}
-
-// a soft stroke with a few darker and lighter bristle tracks inside it
-function stroke(ctx, s, R, k, seed) {
-  const { pts } = s, n = pts.length / 2;
-  const path = (off) => {
-    ctx.beginPath();
-    if (n === 1) { ctx.moveTo(pts[0] + off, pts[1] + off); ctx.lineTo(pts[0] + off + 0.01, pts[1] + off); return; }
-    ctx.moveTo(pts[0] + off, pts[1] - off);
-    for (let i = 1; i < n - 1; i++) {
-      const mx = (pts[i * 2] + pts[i * 2 + 2]) / 2, my = (pts[i * 2 + 1] + pts[i * 2 + 3]) / 2;
-      ctx.quadraticCurveTo(pts[i * 2] + off, pts[i * 2 + 1] - off, mx + off, my - off);
-    }
-    ctx.lineTo(pts[n * 2 - 2] + off, pts[n * 2 - 1] - off);
-  };
-  ctx.lineWidth = 2 * R * k;
-  ctx.strokeStyle = `rgba(${s.r},${s.g},${s.b},0.92)`;
-  path(0); ctx.stroke();
-  if (R < 4) return;
-  // bristles: thin tracks a shade off the paint colour
-  for (let j = 0; j < 3; j++) {
-    const t = ((seed * 9301 + j * 49297) % 233280) / 233280, off = (t - 0.5) * R * 1.3 * k, d = t < 0.5 ? -18 : 14;
-    ctx.lineWidth = Math.max(1, R * 0.22 * k);
-    ctx.strokeStyle = `rgba(${Math.max(0, Math.min(255, s.r + d))},${Math.max(0, Math.min(255, s.g + d))},${Math.max(0, Math.min(255, s.b + d))},0.35)`;
-    path(off); ctx.stroke();
-  }
-}
-
-export function paintCover(host, src, { onDone, onProgress, seconds = 7 } = {}) {
+export function paintCover(host, src, { onDone, onProgress, box } = {}) {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const cv = document.createElement("canvas"), ctx = cv.getContext("2d");
-  host.appendChild(cv);
-  let raf = 0, stopped = false;
-  load(src).then(({ W, H, radii, strokes }) => {
-    if (stopped) return;
-    const dpr = Math.min(devicePixelRatio || 1, innerWidth < 700 ? 2 : 1.5);
-    const w = host.clientWidth, h = host.clientHeight;
-    cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
-    cv.style.width = w + "px"; cv.style.height = h + "px";
-    // cover-fit the painting; on a portrait phone keep the table and the people in the middle
-    const k = Math.max(w / W, h / H);
-    ctx.setTransform(k * dpr, 0, 0, k * dpr, (w - W * k) / 2 * dpr, (h - H * k) / 2 * dpr);
-    ctx.lineCap = "round"; ctx.lineJoin = "round";
-    ctx.fillStyle = PAPER; ctx.fillRect(0, 0, W, H);
-    const total = strokes.length;
-    if (reduce) { strokes.forEach((s, i) => stroke(ctx, s, radii[s.layer], 1, i)); onProgress?.(1); onDone?.(); return; }
-    // later layers have far more strokes; pace them so each layer takes a similar share of the time
-    const per = radii.map((_, li) => strokes.filter((s) => s.layer === li).length);
-    const share = [0.2, 0.18, 0.2, 0.2, 0.22];
-    let i = 0; const t0 = performance.now();
-    const due = (t) => {
-      let acc = 0, done = 0;
-      for (let li = 0; li < per.length; li++) {
-        const span = share[li] * seconds * 1000;
-        if (t < acc + span) return done + Math.floor(per[li] * Math.min(1, (t - acc) / span));
-        acc += span; done += per[li];
+  let inst, done = false;
+  const sketch = (p) => {
+    brush.instance(p);
+    let S, w, h, k, ox, oy, phase = 0, i = 0, total = 1, drawn = 0;
+    const at = ([x, y]) => [ox + x * k - w / 2, oy + y * k - h / 2];
+    p.setup = async () => {
+      S = await (await fetch(src)).json();
+      w = host.clientWidth; h = host.clientHeight;
+      p.createCanvas(w, h, p.WEBGL);
+      p.angleMode(p.DEGREES);
+      p.pixelDensity(Math.min(devicePixelRatio || 1, 2));
+      // where the drawing sits: the box the page gives (in px), else the whole canvas
+      const b = box?.(w, h) ?? { x: 0, y: 0, w, h };
+      k = Math.min(b.w / S.w, b.h / S.h);
+      ox = b.x + (b.w - S.w * k) / 2; oy = b.y + (b.h - S.h * k) / 2;
+      brush.scaleBrushes(Math.max(0.9, k * 1.6));
+      p.background(PAPER);
+      total = S.washes.length + S.lines.length + S.hatch.length;
+      if (reduce) { while (!step()) {} brush.set("pen", PAPER, 0.1); brush.line(-w / 2, -h / 2, -w / 2 + 1, -h / 2); phase = 3; }
+    };
+    // one mark per call; returns true when everything is down
+    const step = () => {
+      if (phase === 0) {
+        if (i >= S.washes.length) { phase = 1; i = 0; return false; }
+        const wsh = S.washes[i++];
+        brush.noStroke(); brush.noHatch();
+        brush.fill(tint(wsh.color), 150); brush.fillBleed(0.22, "out"); brush.fillTexture(0.55, 0.45);
+        brush.polygon(wsh.poly.map(at));
+        brush.noFill(); drawn++; return false;
       }
-      return total;
+      if (phase === 1) {
+        if (i >= S.lines.length) { phase = 2; i = 0; return false; }
+        const ln = S.lines[i], long = i < 40; i++;
+        brush.noFill(); brush.noHatch();
+        brush.set(long ? "rotring" : "HB", PEN, long ? 1.1 : 0.9);
+        const pts = ln.map(at);
+        brush.spline(pts.length === 2 ? [pts[0], [(pts[0][0] + pts[1][0]) / 2, (pts[0][1] + pts[1][1]) / 2], pts[1]] : pts, 0.35);
+        drawn++; return false;
+      }
+      if (i >= S.hatch.length) return true;
+      const [x1, y1, x2, y2] = S.hatch[i++], a = at([x1, y1]), b = at([x2, y2]);
+      brush.noFill(); brush.noHatch();
+      brush.set("HB", HATCH, 0.9);
+      brush.spline([a, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], b], 0);
+      drawn++; return false;
     };
-    const tick = () => {
-      if (stopped) return;
-      const want = due(performance.now() - t0), f0 = performance.now();
-      while (i < want && performance.now() - f0 < 12) { const s = strokes[i]; stroke(ctx, s, radii[s.layer], 1, i); i++; }
-      onProgress?.(i / total);
-      if (i < total) raf = requestAnimationFrame(tick); else onDone?.();
+    const finish = () => { done = true; p.noLoop(); onProgress?.(1); onDone?.(); };
+    p.draw = () => {
+      if (!S || done) return;
+      // pen lines a few at a time so the drawing takes about five seconds
+      const per = phase === 1 ? Math.max(1, Math.ceil(S.lines.length / 160)) : phase === 2 ? Math.max(1, Math.ceil(S.hatch.length / 90)) : 1;
+      const t0 = performance.now();
+      if (phase === 3) return finish();
+      for (let n = 0; n < per && performance.now() - t0 < 24; n++) if (step()) {
+        // p5.brush commits a batch of marks when the brush changes: switch once more, then stop next frame
+        brush.set("pen", PAPER, 0.1); brush.line(-w / 2, -h / 2, -w / 2 + 1, -h / 2);
+        phase = 3; return;
+      }
+      onProgress?.(drawn / total);
     };
-    raf = requestAnimationFrame(tick);
-  }).catch(() => { cv.remove(); onDone?.(); });
-  return { stop: () => { stopped = true; cancelAnimationFrame(raf); }, destroy: () => { stopped = true; cancelAnimationFrame(raf); cv.remove(); } };
+  };
+  inst = new p5(sketch, host);
+  return { stop: () => { done = true; inst.noLoop(); }, destroy: () => inst.remove() };
 }

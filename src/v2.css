@@ -2,16 +2,19 @@
    the dark scenes sit on the board's cork-brown wall instead of night blue. */
 @font-face { font-family: "Head"; src: url("../fonts/Tabshoor.woff2") format("woff2"); font-display: block; }
 @font-face { font-family: "Biro"; src: url("../fonts/Chilanka.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: "Switzer"; src: url("../fonts/Switzer-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: "Underwood"; src: url("../fonts/Underwood.woff2") format("woff2"); font-display: block; }
 :root {
   --night: #2a2119;
   --deep: #3a2d22;
   --cream: #f2ede3;
   --soft: rgba(242, 237, 227, .78);
-  --ochre: #f2c230;
+  --ochre: #d9cfbd;      /* eyebrows and labels: muted paper, never yellow text */
+  --marker: #f2c230;
   --blue: #8fa6ff;
   --display: "Head", "Helvetica Neue", Arial, sans-serif;
-  --body: "Biro", "Comic Sans MS", cursive;
+  --body: "Switzer", "Helvetica Neue", Arial, sans-serif;
+  --hand: "Biro", "Comic Sans MS", cursive;
   --mono: "Underwood", ui-monospace, Menlo, monospace;
 }
 * { box-sizing: border-box; font-synthesis: none; }
