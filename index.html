@@ -65,15 +65,29 @@
     <p class="gate-foot" data-paintnote>painting the team… <span>(stroke by stroke)</span></p>
   </div>
 
-  <!-- the film, full screen, in either language -->
+  <!-- the film: a chaptered cinema that works in any orientation -->
   <div class="cinema" data-cinema role="dialog" aria-modal="true" aria-label="The film">
     <div class="cinema-bar">
-      <span>the film — 2:21</span>
-      <span class="cinema-lang">English · Arabic subtitles</span>
+      <span class="cinema-title">the film <b>2:21</b></span>
+      <span class="cinema-lang">English, Arabic subtitles</span>
       <button class="cinema-close" data-cinema-close>close</button>
     </div>
-    <video data-cinema-video playsinline controls preload="none" poster="./film/poster.jpg"></video>
-    <div class="cinema-next" data-cinema-next><p>that's the film.</p><button data-choose="auto">now play the board</button><button class="ghost" data-choose="walk">walk it myself</button></div>
+    <div class="cinema-stage" data-cinema-stage>
+      <video data-cinema-video playsinline preload="none" poster="./film/poster.jpg"></video>
+      <p class="cinema-missing">The film goes up here before poster day: English voice, Arabic subtitles.</p>
+      <div class="cinema-pin" data-cinema-pin aria-live="polite"><p></p><button></button></div>
+    </div>
+    <div class="cinema-controls">
+      <button class="cinema-play" data-cinema-play>play</button>
+      <div class="cinema-track" data-cinema-track role="slider" aria-label="Film position"><span class="fill" data-cinema-fill></span></div>
+      <span class="cinema-now" data-cinema-now>0:00 / 2:21</span>
+      <button class="cinema-mute" data-cinema-mute aria-pressed="true">sound on</button>
+    </div>
+    <div class="cinema-side">
+      <p class="cinema-chapter" data-cinema-chapter>01 · Salary day</p>
+      <ol class="cinema-list" data-cinema-list></ol>
+    </div>
+    <div class="cinema-next" data-cinema-next><p>that's the film.</p><button data-choose="auto">now play the board</button><button class="ghost" data-choose="walk">walk it myself</button><a href="product/">see the product page</a></div>
   </div>
 
   <!-- film mode controls -->

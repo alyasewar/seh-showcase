@@ -235,14 +235,55 @@ body { font-family: "Biro", cursive; }
 }
 
 /* ── cinema ── */
-.cinema { position: fixed; inset: 0; z-index: 70; background: #0d0b09; display: none; flex-direction: column; }
-.cinema.open { display: flex; }
+.cinema { position: fixed; inset: 0; z-index: 70; background: #0d0b09; color: #f2ede3; display: none;
+  grid-template: "bar bar" auto "stage side" 1fr "ctl side" auto / 1fr minmax(260px, 340px); }
+.cinema.open { display: grid; }
+.cinema-bar { grid-area: bar; }
+.cinema-title b { font-weight: 400; color: var(--crayon); }
+.cinema-stage { grid-area: stage; position: relative; min-height: 0; display: grid; place-items: center; background: #000; overflow: hidden; }
+.cinema-stage video { width: 100%; height: 100%; object-fit: contain; display: block; cursor: pointer; }
+.cinema-missing { display: none; position: absolute; margin: 0; padding: 18px 22px; max-width: 420px; text-align: center; font-family: "Biro", cursive; font-size: 24px; background: var(--paper); color: var(--ink); transform: rotate(-2deg); }
+.cinema.missing .cinema-missing { display: block; }
+.cinema-pin { position: absolute; right: 18px; bottom: 18px; max-width: min(380px, 80%); padding: 16px 18px 14px; background: #fbe48a; color: var(--ink); transform: translateY(20px) rotate(1.5deg); opacity: 0; transition: transform .45s cubic-bezier(.3,1.6,.5,1), opacity .3s; box-shadow: 0 18px 30px -12px rgba(0,0,0,.6); pointer-events: none; }
+.cinema-pin.show { opacity: 1; transform: translateY(0) rotate(-1.5deg); pointer-events: auto; }
+.cinema-pin::before { content: ""; position: absolute; left: 50%; top: -10px; width: 20px; height: 20px; margin-left: -10px; border-radius: 50%; background: radial-gradient(circle at 34% 30%, #ffb3a6 0 12%, #d33a30 28%, #8e1c14 72%); }
+.cinema-pin p { margin: 0 0 10px; font-family: "Biro", cursive; font-size: 21px; line-height: 1.25; }
+.cinema-pin button { font-family: "Underwood", monospace; font-size: 14px; border: 1.5px solid var(--ink); background: var(--paper); border-radius: 99px; padding: 8px 12px; cursor: pointer; }
+.cinema-controls { grid-area: ctl; display: flex; align-items: center; gap: 14px; padding: 14px 18px; font-family: "Underwood", monospace; font-size: 14px; }
+.cinema-controls button { font: inherit; color: #f2ede3; background: transparent; border: 1.5px solid rgba(242,237,227,.5); border-radius: 99px; padding: 8px 14px; cursor: pointer; min-width: 72px; }
+.cinema-play { background: var(--crayon) !important; color: #0d0b09 !important; border-color: var(--crayon) !important; }
+.cinema-track { position: relative; flex: 1; height: 28px; cursor: pointer; touch-action: none; }
+.cinema-track::before { content: ""; position: absolute; left: 0; right: 0; top: 12px; height: 4px; border-radius: 4px; background: rgba(242,237,227,.22); }
+.cinema-track .fill { position: absolute; left: 0; top: 12px; height: 4px; border-radius: 4px; background: var(--crayon); width: 0; }
+.cinema-track .dot { position: absolute; top: 7px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; border: 2px solid #f2ede3; background: #0d0b09; padding: 0; min-width: 0; cursor: pointer; }
+.cinema-track .dot.on { background: var(--crayon); border-color: var(--crayon); }
+.cinema-now { font-variant-numeric: tabular-nums; white-space: nowrap; opacity: .8; }
+.cinema-side { grid-area: side; min-height: 0; overflow: auto; padding: 8px 18px 18px; border-left: 1px solid rgba(242,237,227,.15); }
+.cinema-chapter { margin: 6px 0 12px; font-family: "Head", sans-serif; text-transform: uppercase; font-size: 22px; line-height: 1.1; color: var(--crayon); }
+.cinema-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.cinema-list button { width: 100%; display: grid; grid-template-columns: 30px 1fr auto; gap: 8px; align-items: baseline; text-align: left; background: transparent; border: 0; color: rgba(242,237,227,.72); padding: 9px 8px; border-radius: 10px; cursor: pointer; font-family: "Biro", cursive; font-size: 19px; }
+.cinema-list .n, .cinema-list .d { font-family: "Underwood", monospace; font-size: 13px; }
+.cinema-list li.on button { background: rgba(242,194,48,.14); color: #f2ede3; }
+.cinema-next a { font-family: "Underwood", monospace; font-size: 15px; color: #f2ede3; }
+/* portrait phones: picture on top, then the controls, then the chapters; no need to turn the phone */
+@media (orientation: portrait), (max-width: 760px) {
+  .cinema { grid-template: "bar" auto "stage" auto "ctl" auto "side" 1fr / 1fr; }
+  .cinema-stage { aspect-ratio: 16 / 9; }
+  .cinema-side { border-left: 0; border-top: 1px solid rgba(242,237,227,.15); }
+  .cinema-pin { position: fixed; left: 16px; right: 16px; bottom: 20px; max-width: none; z-index: 2; }
+  .cinema-controls { gap: 10px; padding: 12px 14px; }
+  .cinema-controls button { min-width: 0; padding: 7px 11px; }
+  .cinema .cinema-lang { display: none; }
+  .cinema-controls { flex-wrap: wrap; }
+  .cinema-track { order: -1; flex-basis: 100%; }
+  .cinema-now { margin-right: auto; }
+  .cinema-pin p { font-size: 18px; }
+}
 .cinema-bar { display: flex; align-items: center; gap: 12px; padding: 12px 16px; color: #f2ede3; font-family: "Underwood", monospace; font-size: 15px; flex-wrap: wrap; }
 .cinema-bar > span:first-child { flex: 1; }
 .cinema-bar button { font: inherit; color: #f2ede3; background: transparent; border: 1.5px solid rgba(242,237,227,.5); border-radius: 99px; padding: 8px 14px; cursor: pointer; }
 .cinema-bar button.on { background: var(--crayon); color: #0d0b09; border-color: var(--crayon); }
 .cinema-lang { display: flex; gap: 6px; }
-.cinema video { flex: 1; width: 100%; min-height: 0; background: #000; }
 .cinema-next { position: absolute; inset: 0; display: none; place-content: center; gap: 14px; background: rgba(13,11,9,.86); text-align: center; }
 .cinema-next.show { display: grid; }
 .cinema-next p { margin: 0 0 6px; font-family: "Biro", cursive; font-size: 40px; color: #f2ede3; }

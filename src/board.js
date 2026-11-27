@@ -5,19 +5,13 @@ import rough from "roughjs";
 import { BOARD, STOPS, ITEMS } from "./board-data.js";
 import { sound } from "./sound.js";
 import { paintCover } from "./cover.js";
+import { initCinema } from "./cinema.js";
 import { initExtras, tilt } from "./extras.js";
 
 gsap.registerPlugin(ScrollTrigger);
 // Phones: the address bar showing or hiding must not re-measure the scroll and make the board jump.
 ScrollTrigger.config({ ignoreMobileResize: true });
 const $ = (s, r = document) => r.querySelector(s);
-// Until the re-voiced English cut is published, a missing film shows a note instead of a black box.
-const filmMissing = (v) => v.addEventListener("error", () => {
-  if (v.parentElement.querySelector(".film-soon")) return;
-  const n = document.createElement("p"); n.className = "film-soon";
-  n.textContent = "The film goes up here before poster day: English voice, Arabic subtitles.";
-  v.after(n);
-}, { once: true });
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const rand = gsap.utils.random;
@@ -117,7 +111,7 @@ const els = ITEMS.map((d, n) => {
     case "hl": el.dataset.felt = FELT[feltN++ % 4]; el.innerHTML = `<mark>${d.text}</mark>`; break;
     case "erase": el.style.fontSize = `${d.size}px`; el.innerHTML = `<span class="wrong"><span class="write">${d.wrong}</span></span><span class="right ${d.color} write">${d.right}</span>`; break;
     case "video":
-      el.innerHTML = `<video src="./film/teaser.mp4" poster="./film/poster.jpg" muted loop playsinline preload="metadata"></video><span class="tagline">preview · no sound</span><button class="play" aria-label="Play the film with sound"></button><div class="cap"><span>${d.cap}</span><span>English · Arabic subtitles</span></div>`;
+      el.innerHTML = `<video src="./film/teaser.mp4" poster="./film/poster.jpg" muted loop playsinline preload="metadata"></video><span class="tagline">preview · no sound</span><button class="play" aria-label="Play the film with sound"></button><div class="cap"><span>${d.cap}</span><span>English, Arabic subtitles</span></div>`;
       break;
     case "strike": el.innerHTML = `<span class="write">${d.text}</span>`; break;
     case "receipt": el.innerHTML = `<h4>MERGED · github.com</h4>${d.lines.map((l) => `<p>${l}</p>`).join("")}`; break;
@@ -557,10 +551,8 @@ function controls() {
   $$(".video").forEach((box) => {
     const v = box.querySelector("video");
     let full = false;
-    box.querySelector(".play").addEventListener("click", () => {
-      full = true; v.loop = false; v.muted = false; v.controls = true; v.src = "./film/film-en.mp4"; filmMissing(v);
-      v.play(); box.classList.add("playing");
-    });
+    // play opens the chaptered cinema; the board keeps its silent preview
+    box.querySelector(".play").addEventListener("click", () => openFilm());
     // the preview runs while the film is on screen
     const io = new IntersectionObserver(([e]) => { if (full) { if (!e.isIntersecting) v.pause(); return; } e.isIntersecting ? v.play().catch(() => {}) : v.pause(); }, { threshold: 0.3 });
     io.observe(box);
@@ -606,16 +598,15 @@ function controls() {
   $("[data-restart]").addEventListener("click", () => go(0));
 
   /* ── the film, full screen ── */
-  const cinema = $("[data-cinema]"), cv = $("[data-cinema-video]"), cnext = $("[data-cinema-next]");
-  const openFilm = () => {
-    stopAuto(); lenis?.stop();
-    cnext.classList.remove("show");
-    cv.src = "./film/film-en.mp4"; filmMissing(cv); cinema.classList.add("open"); cv.play().catch(() => {});
-    $$(".video video").forEach((v) => v.pause());
-  };
-  const closeFilm = () => { cv.pause(); cinema.classList.remove("open"); lenis?.start(); };
-  $("[data-cinema-close]").addEventListener("click", closeFilm);
-  cv.addEventListener("ended", () => cnext.classList.add("show"));
+  const cinema = initCinema({
+    src: "./film/film-en.mp4",
+    onOpen: () => { stopAuto(); lenis?.stop(); $$(".video video").forEach((v) => v.pause()); },
+    onClose: () => lenis?.start(),
+    // a pin in the film jumps to its evidence on the board
+    onJump: (id) => { cinema.close(); const m = marks.find((x) => x.id === id); if (m) setTimeout(() => go(done(m)), 250); },
+  });
+  const openFilm = () => cinema.open();
+  const closeFilm = () => cinema.close();
   $$('[href="#watch"], [data-watch]').forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); openFilm(); }));
 
   /* ── film mode: the board plays itself, pausing on each finished chapter ── */
