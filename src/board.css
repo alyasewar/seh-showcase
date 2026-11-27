@@ -308,6 +308,14 @@ body.drawing .viewport { cursor: crosshair; touch-action: none; }
   .viewport { height: 100svh; }
 }
 
+.mast .right a.product { font-family: "Underwood", monospace; font-size: 15px; color: var(--ink); text-decoration: none; border: 1.5px solid #2a2826; border-radius: 99px; padding: 9px 18px; background: var(--crayon); }
+.mast .right > * { white-space: nowrap; }
+@media (max-width: 700px) {
+  .mast .right { gap: 6px; }
+  .mast .right a.product, .mast button { padding: 7px 10px; font-size: 12px; }
+  .mast button[data-draw] { display: none; }
+}
+
 /* a scrapped poster version */
 .pin.scrap img { filter: grayscale(.35) contrast(.95); }
 .pin.scrap::after { content: "SCRAPPED"; position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%) rotate(-14deg); font-family: "Head", sans-serif; font-size: 40px; color: var(--felt); border: 5px solid var(--felt); padding: 4px 14px 0; border-radius: 6px; opacity: .85; background: rgba(242,237,227,.55); }
