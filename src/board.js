@@ -21,7 +21,11 @@ const rand = gsap.utils.random;
 const NS = "http://www.w3.org/2000/svg";
 const gen = rough.generator();
 
-const lenis = reduce ? null : new Lenis({ lerp: 0.085 });
+// Phones get a light board: no scroll-driven camera (it ran iPhone Safari out of memory), swipes glide
+// from view to view, and the expensive paint effects are off (board.css, html.lite).
+const LITE = matchMedia("(pointer: coarse)").matches || innerWidth < 760;
+document.documentElement.classList.toggle("lite", LITE);
+const lenis = reduce || LITE ? null : new Lenis({ lerp: 0.085 });
 if (lenis) { lenis.on("scroll", ScrollTrigger.update); gsap.ticker.add((t) => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0); }
 
 const board = $("[data-board]");
@@ -313,8 +317,9 @@ function fitBox(f) {
   const vw = innerWidth, vh = innerHeight, pad = 90, top = 100, bottom = 50;
   const pad2 = 60, top2 = 80, bottom2 = 110; // clear of the masthead and the walk bar
   const s = Math.min((vw - pad2 * 2) / (f.x1 - f.x0), (vh - top2 - bottom2) / (f.y1 - f.y0), phoneScale() || comfy() * 1.5);
-  return { x: (f.x0 + f.x1) / 2, y: (f.y0 + f.y1) / 2 - (top2 - bottom2) / 2 / s, s };
-  return { x: (f.x0 + f.x1) / 2, y: (f.y0 + f.y1) / 2 - (top - bottom) / 2 / s, s };
+  // keep the camera on the napkin: never show past its edges
+  const hw = vw / 2 / s, hh = vh / 2 / s, clamp = (v, lo, hi) => (lo > hi ? (lo + hi) / 2 : Math.min(hi, Math.max(lo, v)));
+  return { x: clamp((f.x0 + f.x1) / 2, hw - 40, BOARD.w - hw + 40), y: clamp((f.y0 + f.y1) / 2 - (top2 - bottom2) / 2 / s, hh - 60, BOARD.h - hh + 60), s };
 }
 // a chapter too tall to read in one view is walked in windows, top to bottom
 function windowsFor(id) {
@@ -482,7 +487,7 @@ function enter(el, d, n, tl, at) {
 
 /* ── one scrubbed timeline follows the thread across the board ── */
 const NAMES = { end: "the napkin", all: "the napkin", c1: "1 · the brief", c2: "2 · the branch", c3: "3 · the name", c4: "4 · the cloud", c4b: "4 · the stack", c5: "5 · usable", c6: "6 · redraw", c7: "7 · the team", c8: "8 · the build", c9: "9 · the film", c10: "10 · the poster", c10b: "10 · the poster", c11: "11 · poster day" };
-let tl, marks = [];
+let tl, marks = [], views = [];
 function label() {
   const now = tl.time(); let id = STOPS[0].id;
   for (const m of marks) if (now >= m.t) id = m.id;
@@ -501,13 +506,15 @@ function build() {
   const v0 = viewFor(STOPS[0]);
   Object.assign(cam, { ...v0, r: STOPS[0].r });
   render();
-  tl = gsap.timeline({ onUpdate: render,
+  tl = LITE
+    ? gsap.timeline({ paused: true, onUpdate: () => { render(); label(); } })
+    : gsap.timeline({ onUpdate: render,
     scrollTrigger: { trigger: "[data-room]", pin: "[data-viewport]", start: "top top", end: () => `+=${STOPS.length * innerHeight * 1.45}`, scrub: 1.1, invalidateOnRefresh: true,
       onUpdate: (st) => {
         $("[data-progress]").style.transform = `scaleX(${st.progress})`;
         label();
       } } });
-  marks = [];
+  marks = []; views = [];
   let t = 0;
   STOPS.forEach((stop, i) => {
     if (i === 1) tl.to("[data-intro]", { autoAlpha: 0, scale: 0.9, duration: 0.5, ease: "power2.in" }, t);
@@ -528,6 +535,7 @@ function build() {
       g.items.sort((a, b) => a - b).forEach((n) => { at += enter(els[n], ITEMS[n], n, tl, at); });
       t = Math.max(t + 0.6, at + 0.5);
       if (k === 0) marks[marks.length - 1].end1 = t - 0.2; // the first view of the chapter, fully drawn
+      views.push(t - 0.2); // every finished view, for swipes and the film mode on phones
     });
   });
   tl.to({}, { duration: 0.4 });
@@ -542,7 +550,7 @@ function inkHighlights() {
     el.dataset.ink = "done";
     const tf = el.style.transform; el.style.transform = "translate(-50%, -50%)"; // measure it straight
     highlight(el.querySelector("mark"), {
-      color: "#ffd23f", opacity: 0.8, blendMode: "multiply", snap: "line", renderer: "svg",
+      color: "#ffd23f", opacity: LITE ? 0.55 : 0.8, blendMode: LITE ? "normal" : "multiply", snap: "line", renderer: LITE ? "css" : "svg",
       tip: { type: "chisel", angle: 30, overshoot: 6, overshootJitter: 3, angleJitter: 1.5 },
       ink: { flow: 0.55, streakiness: 0.35, feathering: 0.25, dryout: 0.12, startEndBuildup: 0.25 },
       edge: { waviness: 1.6, roughness: 0.3, cap: "round" },
@@ -567,7 +575,8 @@ function controls() {
     // play opens the chaptered cinema; the board keeps its silent preview
     box.querySelector(".play").addEventListener("click", () => openFilm());
     // the preview runs while the film is on screen
-    const io = new IntersectionObserver(([e]) => { if (full) { if (!e.isIntersecting) v.pause(); return; } e.isIntersecting ? v.play().catch(() => {}) : v.pause(); }, { threshold: 0.3 });
+    if (LITE) { v.preload = "none"; v.removeAttribute("autoplay"); }
+    const io = LITE ? { observe() {} } : new IntersectionObserver(([e]) => { if (full) { if (!e.isIntersecting) v.pause(); return; } e.isIntersecting ? v.play().catch(() => {}) : v.pause(); }, { threshold: 0.3 });
     io.observe(box);
   });
 
@@ -586,10 +595,20 @@ function controls() {
   };
   idx.addEventListener("click", () => toggle());
   addEventListener("keydown", (e) => { if (e.key === "Escape" && cur.classList.contains("open")) { toggle(false); idx.focus(); } });
+  // phones: glide the camera to a chapter, and swipe from one finished view to the next
+  let gl = null;
+  const glide = (time, dur = 1.6) => {
+    gl?.kill();
+    const d = Math.abs(time - tl.time());
+    gl = dur === 0 || d > 14
+      ? gsap.timeline().to(wash, { autoAlpha: 1, duration: 0.2 }).add(() => tl.time(time)).to(wash, { autoAlpha: 0, duration: 0.3 })
+      : gsap.to(tl, { time, duration: Math.min(2.6, Math.max(0.9, d * 0.3)), ease: "power2.inOut" });
+  };
   const yOf = (time) => { const st = tl.scrollTrigger; return st.start + (time / tl.duration()) * (st.end - st.start); };
   const live = () => marks.filter((m, i, a) => m.id !== "all" && m.id !== "end" && m.id !== "c10b" && a.findIndex((x) => NAMES[x.id] === NAMES[m.id]) === i);
   const wash = $("[data-wash]");
   const go = (time) => {
+    if (LITE) { glide(time, 0); return; }
     gsap.timeline()
       .to(wash, { autoAlpha: 1, duration: 0.22, ease: "power1.in" })
       .add(() => {
@@ -625,12 +644,12 @@ function controls() {
   /* ── film mode: the board plays itself, pausing on each finished chapter ── */
   const auto = $("[data-auto]"), autoBtn = $("[data-auto-toggle]"), autoLbl = $("[data-auto-label]"), speedBtn = $("[data-auto-speed]");
   let playing = false, paused = false, speed = 1, hold = 0, autoT = 0;
-  const stops = () => live().map((m) => done(m));
+  const stops = () => (LITE ? [...new Set([...views, ...live().map((m) => done(m))])].sort((x, y) => x - y) : live().map((m) => done(m)));
   function stopAuto() { if (!playing) return; playing = false; gsap.ticker.remove(stepAuto); auto.hidden = true; }
   function startAuto(fromTop) {
     playing = true; paused = false; auto.hidden = false; autoBtn.textContent = "❚❚"; autoBtn.setAttribute("aria-label", "Pause");
     autoT = fromTop ? 0 : tl.time(); hold = 0;
-    if (fromTop) { lenis?.scrollTo(0, { immediate: true, force: true }); }
+    if (fromTop) { LITE ? tl.time(0) : lenis?.scrollTo(0, { immediate: true, force: true }); }
     lenis?.start();
     gsap.ticker.remove(stepAuto); gsap.ticker.add(stepAuto);
   }
@@ -641,14 +660,33 @@ function controls() {
     const next = stops().find((t) => t > autoT + 0.01);
     autoT += sec * 0.85 * speed;
     if (next !== undefined && autoT >= next) { autoT = next; hold = 2.6 / speed; }
-    if (autoT >= tl.duration()) { autoT = tl.duration(); lenis?.scrollTo(yOf(autoT), { immediate: true, force: true }); stopAuto(); return; }
-    lenis ? lenis.scrollTo(yOf(autoT), { immediate: true, force: true }) : scrollTo(0, yOf(autoT));
+    if (autoT >= tl.duration()) { autoT = tl.duration(); LITE ? tl.time(autoT) : lenis?.scrollTo(yOf(autoT), { immediate: true, force: true }); stopAuto(); return; }
+    if (LITE) tl.time(autoT);
+    else lenis ? lenis.scrollTo(yOf(autoT), { immediate: true, force: true }) : scrollTo(0, yOf(autoT));
     autoLbl.textContent = $("[data-chapter]").textContent.replace(" · ", " — ");
   }
   autoBtn.addEventListener("click", () => { paused = !paused; autoBtn.textContent = paused ? "▶" : "❚❚"; autoBtn.setAttribute("aria-label", paused ? "Play" : "Pause"); if (paused) autoLbl.textContent = "paused"; });
   speedBtn.addEventListener("click", () => { speed = speed === 1 ? 1.6 : speed === 1.6 ? 0.6 : 1; speedBtn.textContent = `${speed}x`; });
   $("[data-auto-stop]").addEventListener("click", stopAuto);
   // a visitor who scrolls, swipes or presses a key takes over
+  if (LITE) {
+    const vp = $("[data-viewport]"); let y0 = null, x0 = 0, t0 = 0;
+    const step = (dir) => {
+      stopAuto();
+      const pts = stops(), now = gl?.isActive() ? gl.vars?.time ?? tl.time() : tl.time();
+      const t = dir > 0 ? pts.find((x) => x > now + 0.05) : [...pts].reverse().find((x) => x < now - 0.05);
+      glide(t ?? (dir > 0 ? tl.duration() : 0));
+    };
+    vp.addEventListener("touchstart", (e) => { if (document.body.matches(".drawing, .exploring")) return; y0 = e.touches[0].clientY; x0 = e.touches[0].clientX; t0 = Date.now(); }, { passive: true });
+    vp.addEventListener("touchend", (e) => {
+      if (y0 == null) return; const t = e.changedTouches[0], dy = t.clientY - y0, dx = t.clientX - x0; y0 = null;
+      if (Math.abs(dy) > 40 && Math.abs(dy) > Math.abs(dx)) step(dy < 0 ? 1 : -1);
+      else if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1);
+      else if (Date.now() - t0 < 250 && !e.target.closest("button, a, .pile .n, .cmp, .video")) step(1); // a tap moves on too
+    }, { passive: true });
+    $("[data-next]").addEventListener("click", (e) => { e.stopImmediatePropagation(); step(1); }, true);
+    $("[data-prev]").addEventListener("click", (e) => { e.stopImmediatePropagation(); step(-1); }, true);
+  }
   ["wheel", "touchstart", "keydown"].forEach((ev) => addEventListener(ev, (e) => { if (playing && !auto.contains(e.target)) stopAuto(); }, { passive: true }));
 
   /* ── the gate: film first, play the board, or walk it ── */

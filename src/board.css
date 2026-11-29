@@ -595,3 +595,13 @@ body.exploring .viewport { cursor: grab; touch-action: none; } body.exploring .v
 .end .card > p:not(.end-live):not(.end-links) { font-size: 22px; margin-bottom: 12px; }
 .end .card .end-links { font-size: 13px; }
 body.exploring .end { display: none; }
+
+/* ══ phones: a light board (html.lite). The camera is moved by swipes, not page scroll, and the
+   paint effects that iPhone Safari keeps in memory for every frame of a moving layer are off. ══ */
+html.lite, html.lite body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+html.lite .viewport { position: fixed; inset: 0; height: 100%; touch-action: none; }
+html.lite .grain { display: none; }
+html.lite .board *, html.lite .board *::before, html.lite .board *::after { box-shadow: none !important; filter: none !important; mix-blend-mode: normal !important; }
+html.lite .board .it.pinned, html.lite .board .pin, html.lite .board .note, html.lite .board .hl, html.lite .board .receipt { outline: 1px solid rgba(60,45,30,.18); }
+html.lite .progress { display: none; }
+html.lite .dock::after { content: "swipe or tap to move on"; position: absolute; left: 50%; top: -22px; transform: translateX(-50%); font: 500 11px "Switzer", sans-serif; color: #5e5a52; white-space: nowrap; }
