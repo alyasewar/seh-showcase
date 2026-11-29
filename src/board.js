@@ -4,7 +4,7 @@ import Lenis from "lenis";
 import rough from "roughjs";
 import { BOARD, STOPS, ITEMS } from "./board-data.js";
 import { sound } from "./sound.js";
-import { paintCover } from "./cover.js";
+import { initGate } from "./gate.js";
 import { initCinema } from "./cinema.js";
 import { initExtras, tilt } from "./extras.js";
 
@@ -651,14 +651,8 @@ function controls() {
   if (location.hash === "#walk") { gate.hidden = true; }
   else {
     lenis?.stop();
-    gate.querySelector(".opt").focus({ preventScroll: true });
-    const note = $("[data-paintnote]"), paint = $("[data-paint]");
-    // the drawing sits right of the title on wide screens, above it on phones
-    const box = (w, h) => (w > 760 ? { x: w * 0.36, y: 70, w: w * 0.62, h: h - 130 } : { x: 8, y: 50, w: w - 16, h: h * 0.34 });
-    const painter = paintCover(paint, "./board/cover-sketch.json", { box, onDone: () => (note.textContent = "the team's table, drawn live with p5.brush") });
-    // the drawing drifts a little towards the pointer
-    gate.addEventListener("pointermove", (e) => { const x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5; paint.style.transform = `translate(${x * -10}px, ${y * -8}px)`; });
-    $$("[data-choose]", gate).forEach((btn) => btn.addEventListener("click", () => setTimeout(() => painter.destroy(), 500), { once: true }));
+    const stopGate = initGate(gate, { reduce });
+    $$("[data-choose]", gate).forEach((btn) => btn.addEventListener("click", () => setTimeout(stopGate, 400), { once: true }));
   }
   $("[data-endindex]").addEventListener("click", () => toggle(true));
 

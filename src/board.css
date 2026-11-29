@@ -198,41 +198,61 @@ body { font-family: "Biro", cursive; }
 /* a short paper wash covers jumps from the index and the arrows */
 .wash { position: fixed; inset: 0; z-index: 35; background: var(--paper); opacity: 0; visibility: hidden; pointer-events: none; }
 
-/* ── entry gate: paper, a pen drawing, small type (Napkin system) ── */
-.gate { position: fixed; inset: 0; z-index: 60; overflow: hidden; background: #f3efe6; color: #22201c; font-family: "Switzer", "Helvetica Neue", Arial, sans-serif; }
+/* ── entry gate: a game title screen in the Napkin system ──
+   Tabshoor names it, Chilanka is the hand, Switzer is what you tap, Underwood is the fine print.
+   Colours are the board's own: ink, paper, the yellow marker, the pink and blue sticky notes, biro and felt. */
+.gate { --g-paper: #f3efe6; --g-ink: #22201c; --g-rule: #ddd5c6; --g-marker: #f2c230; --g-pink: #f9cbc0; --g-blue: #d4e3fb; --g-biro: #26307a; --g-felt: #b3203a;
+  position: fixed; inset: 0; z-index: 60; overflow: hidden; display: grid; place-items: center; align-content: center; gap: 18px; padding: 70px 16px 64px;
+  background: var(--g-paper) url("../board/board.webp") 0 0 / 700px; color: var(--g-ink); font-family: "Switzer", "Helvetica Neue", Arial, sans-serif; }
 .gate[hidden] { display: none; }
-.gate-paint { position: absolute; inset: 0; z-index: 0; transition: transform 1.4s cubic-bezier(.2,.7,.2,1); }
-.gate-paint canvas { display: block; }
-.gate-top, .gate-foot { position: absolute; left: 0; right: 0; z-index: 2; display: flex; justify-content: space-between; gap: 16px; padding: 20px max(24px, 3vw);
-  font-family: "Underwood", "Courier New", monospace; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: #5e5a52; }
-.gate-top { top: 0; border-bottom: 1px solid #d6cebf; margin: 0 max(24px, 3vw); padding-left: 0; padding-right: 0; }
-.gate-foot { bottom: 0; }
-.gate-title { position: absolute; z-index: 2; left: max(24px, 3vw); bottom: 96px; width: min(440px, 36vw); }
-.gate-hand { margin: 0 0 4px; font-family: "Biro", cursive; font-size: 28px; line-height: 1.2; color: #26307a; transform: rotate(-1.5deg); transform-origin: left; }
-.gate h1 { margin: 0; font-family: "Head", "Arial Narrow", sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(44px, 5.4vw, 84px); line-height: .92; letter-spacing: .01em; color: #22201c; }
-.gate h1 mark { color: inherit; background: linear-gradient(100deg, transparent 2%, #f2c230 3% 97%, transparent 98%) no-repeat 0 70% / 100% 28%; padding: 0 .04em; }
-.gate-sub { margin: 18px 0 0; font-size: 17px; line-height: 1.55; color: #5e5a52; max-width: 36ch; }
-.gate-options { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
-.opt { display: inline-flex; align-items: baseline; gap: 8px; padding: 12px 18px; border-radius: 999px; border: 1.5px solid #22201c; background: transparent; color: #22201c;
-  font: 550 15px/1 "Switzer", "Helvetica Neue", Arial, sans-serif; cursor: pointer; transition: background .2s, transform .2s; }
-.opt span { font-family: "Underwood", "Courier New", monospace; font-weight: 400; font-size: 12px; color: #5e5a52; }
-.opt.primary { background: #f2c230; border-color: #f2c230; }
-.opt.primary span { color: #22201c; }
-.opt:hover { transform: translateY(-2px); background: #22201c; border-color: #22201c; color: #f3efe6; }
-.opt:hover span { color: #d6cebf; }
-.opt:focus-visible { outline: 2px solid #26307a; outline-offset: 3px; }
+.gate-grid { position: absolute; inset: 0; background-image: linear-gradient(var(--g-rule) 1.5px, transparent 1.5px), linear-gradient(90deg, var(--g-rule) 1.5px, transparent 1.5px); background-size: 96px 96px; background-position: -1px -1px; opacity: .8; }
+.gate-mark { position: absolute; z-index: 3; left: 26px; top: 18px; font-family: "Head", sans-serif; font-size: 40px; line-height: 1; transform: rotate(-10deg); }
+.gate-mark i { font-style: normal; color: var(--g-felt); }
+.hello { position: absolute; z-index: 3; right: 22px; top: 20px; padding: 8px 18px; border: 2px solid var(--g-ink); border-radius: 999px; background: var(--g-paper); font-family: "Biro", cursive; font-size: 22px; box-shadow: 3px 3px 0 var(--g-ink); transform: rotate(2deg); }
+.gate-title { position: relative; z-index: 2; margin: 0; display: grid; justify-items: center; width: min(1000px, 100%); font-weight: 400; }
+.gate-hand { position: relative; z-index: 3; margin-bottom: -18px; align-self: start; justify-self: start; margin-left: 8%; font-family: "Biro", cursive; font-size: clamp(22px, 2.6vw, 34px); color: var(--g-biro); transform: rotate(-4deg); }
+.gate .plate { position: relative; display: grid; place-items: center; }
+.gate .plate svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.gate .p1 { padding: clamp(26px, 5.5vw, 64px) clamp(30px, 7vw, 90px); transform: rotate(-2deg); }
+.gate .blob { fill: var(--g-marker); }
+.gate .p2 { margin-top: clamp(-26px, -3vw, -14px); padding: clamp(24px, 5vw, 58px) clamp(54px, 11vw, 150px); transform: rotate(1.5deg); }
+.gate .burst { fill: var(--g-ink); }
+.gate .t1 { position: relative; font-family: "Head", sans-serif; text-transform: uppercase; font-size: clamp(40px, 8vw, 108px); line-height: .95; letter-spacing: .01em; white-space: nowrap; }
+.gate .t2 { position: relative; font-family: "Head", sans-serif; font-size: clamp(64px, 11vw, 150px); line-height: .9; color: var(--g-paper); letter-spacing: .04em; }
+.gate .flower { position: absolute; width: clamp(70px, 10vw, 132px); }
+.gate .f1 { left: 2%; top: 50%; fill: var(--g-pink); transform: rotate(-14deg); }
+.gate .f2 { right: 4%; top: 66%; fill: var(--g-blue); transform: rotate(12deg); }
+.gate .flower circle { stroke: var(--g-ink); stroke-width: 3; }
+.gate .flower .eye { fill: var(--g-marker); }
+.gate-sub { position: relative; z-index: 2; margin: 4px 0 0; padding: 4px 10px; background: var(--g-paper); font-family: "Underwood", monospace; font-size: 13px; letter-spacing: .05em; text-transform: uppercase; text-align: center; }
+.gate-play { position: relative; z-index: 2; display: flex; align-items: center; justify-content: center; gap: 22px; flex-wrap: wrap; }
+.gate .swoosh { position: absolute; width: 200px; left: -40px; top: -30px; z-index: -1; stroke: var(--g-pink); stroke-width: 34; stroke-linecap: round; fill: none; mix-blend-mode: multiply; }
+.gate .play { width: 150px; height: 150px; border: 0; background: none; padding: 0; cursor: pointer; filter: drop-shadow(6px 8px 0 var(--g-biro)); }
+.gate .play svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.gate .play .badge { fill: var(--g-paper); stroke: var(--g-ink); stroke-width: 7; stroke-linejoin: round; }
+.gate .play .tri { fill: var(--g-felt); }
+.gate-options { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 560px; }
+.gate .opt { display: inline-flex; align-items: baseline; gap: 8px; padding: 12px 18px; border-radius: 999px; border: 2px solid var(--g-ink); background: var(--g-paper); color: var(--g-ink); font: 600 16px/1 "Switzer", "Helvetica Neue", Arial, sans-serif; cursor: pointer; box-shadow: 3px 3px 0 var(--g-ink); transition: transform .2s, box-shadow .2s; }
+.gate .opt span { font-family: "Underwood", monospace; font-weight: 400; font-size: 11px; color: #5e5a52; }
+.gate .opt.primary { background: var(--g-marker); }
+.gate .opt.primary span { color: var(--g-ink); }
+.gate .opt:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--g-ink); }
+.gate .opt:focus-visible, .gate .play:focus-visible { outline: 2px solid var(--g-biro); outline-offset: 4px; }
+.gate .cursors { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+.gate .cur { position: absolute; left: 0; top: 0; display: flex; align-items: flex-start; gap: 2px; }
+.gate .cur svg { width: 30px; }
+.gate .cur b { margin-top: 16px; padding: 4px 11px; border-radius: 999px; border: 1.5px solid var(--g-ink); font: 400 15px "Biro", cursive; white-space: nowrap; }
+.gate-foot { position: absolute; z-index: 2; left: 0; right: 0; bottom: 14px; display: flex; justify-content: space-between; padding: 0 24px; font-family: "Underwood", monospace; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: #5e5a52; }
 @media (max-width: 760px) {
-  .gate-mid { display: none; }
-  .gate-top { padding: 14px 0; font-size: 11px; }
-  .gate-title { left: 16px; right: 16px; width: auto; bottom: 56px; }
-  .gate-hand { font-size: 22px; }
-  .gate h1 { font-size: 44px; }
-  .gate-sub { font-size: 15px; margin-top: 12px; }
-  .gate-options { margin-top: 18px; }
-  .opt { padding: 11px 14px; }
-  .gate-foot { padding: 14px 16px; font-size: 10px; }
-  .gate-foot span + span { display: none; }
+  .gate { gap: 14px; padding-top: 80px; }
+  .hello { display: none; }
+  .gate-hand { margin-left: 2%; }
+  .gate .f1 { left: -4%; top: 44%; } .gate .f2 { right: -2%; top: 72%; }
+  .gate .play { width: 110px; height: 110px; }
+  .gate .opt { padding: 11px 14px; font-size: 15px; }
+  .gate-foot { justify-content: center; } .gate-foot span + span { display: none; }
 }
+@media (prefers-reduced-motion: reduce) { .gate .opt { transition: none; } }
 
 /* ── cinema ── */
 .cinema { position: fixed; inset: 0; z-index: 70; background: #0d0b09; color: #f2ede3; display: none;
@@ -407,3 +427,17 @@ body { font-family: var(--f-text); }
 .cinema-chapter, .curtain nav a:hover { color: var(--paper); }
 .cinema-list li.on button { background: rgba(243,239,230,.1); }
 .cinema { background: var(--wall-deep); }
+
+/* gate: final touches */
+.gate .gate-sub { font-family: "Underwood", monospace; font-size: 13px; letter-spacing: .05em; color: #22201c; margin-top: 16px; }
+@media (max-width: 760px) {
+  .gate { padding: 64px 12px 44px; gap: 10px; }
+  .gate .gate-sub { font-size: 11px; margin-top: 10px; }
+  .gate .swoosh { display: none; }
+  .gate .play { width: 76px; height: 76px; filter: drop-shadow(3px 4px 0 #26307a); }
+  .gate-play { gap: 12px; }
+  .gate .opt { padding: 10px 13px; font-size: 14px; }
+  .gate-foot { font-size: 10px; bottom: 12px; }
+  .gate-foot span:first-child { display: none; }
+  .gate-foot span + span { display: inline; }
+}

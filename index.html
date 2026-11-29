@@ -47,25 +47,30 @@
   </div>
   <div class="wash" data-wash aria-hidden="true"></div>
 
-  <!-- first thing a visitor from the QR code sees: the team's table, drawn live in pen -->
+  <!-- first thing a visitor from the QR code sees: a game title screen on the napkin -->
   <div class="gate" data-gate role="dialog" aria-modal="true" aria-labelledby="gate-title">
-    <div class="gate-paint" data-paint aria-hidden="true"></div>
-    <header class="gate-top">
-      <span>Smart Exchange Hub</span>
-      <span class="gate-mid">Capstone II · City Exchange · Higher Colleges of Technology</span>
-      <span>Poster day, 1 Dec 2026</span>
-    </header>
-    <div class="gate-title">
-      <p class="gate-hand">how six of us built</p>
-      <h1 id="gate-title">Smart Exchange <mark>Hub</mark></h1>
-      <p class="gate-sub">One record for every company on the WPS desk. From a shelf of paper to one list.</p>
-      <div class="gate-options" aria-label="How would you like to see it?">
+    <div class="gate-grid" aria-hidden="true"></div>
+    <span class="gate-mark" aria-hidden="true">seh<i>.</i></span>
+    <span class="hello" aria-hidden="true">marhaba, visitor!</span>
+    <h1 class="gate-title" id="gate-title" aria-label="Smart Exchange Hub">
+      <span class="gate-hand">how six of us built</span>
+      <span class="plate p1"><svg class="blob" viewBox="0 0 900 300" preserveAspectRatio="none" aria-hidden="true"><path d="M70 160c-40-40 0-110 60-100 10-50 90-70 130-30 30-50 120-50 150 0 40-40 120-30 140 20 50-30 130 0 130 60 60 10 80 90 30 120 20 60-60 100-110 70-30 40-110 40-140 0-40 40-130 30-150-10-40 30-120 20-130-30-60 10-110-50-70-100z" /></svg><span class="t1">Smart Exchange</span></span>
+      <span class="plate p2"><svg class="burst" viewBox="0 0 900 360" preserveAspectRatio="none" aria-hidden="true"><path d="M60 40l170 70 40-60 90 60 120-80 60 80 150-60-30 110 220-30-150 110 150 140-210-40 30 80-130-50-60 70-90-70-110 60-20-80-180 50 80-110L20 220l120-50z" /></svg><span class="t2">HUB</span></span>
+      <svg class="flower f1" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="55" r="50"/><circle cx="145" cy="100" r="50"/><circle cx="100" cy="145" r="50"/><circle cx="55" cy="100" r="50"/><circle class="eye" cx="100" cy="100" r="16"/></svg>
+      <svg class="flower f2" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="55" r="50"/><circle cx="145" cy="100" r="50"/><circle cx="100" cy="145" r="50"/><circle cx="55" cy="100" r="50"/><circle class="eye" cx="100" cy="100" r="16"/></svg>
+    </h1>
+    <p class="gate-sub">A WPS desk game for six players. One record per company. No paper lost.</p>
+    <div class="gate-play" aria-label="How would you like to see it?">
+      <svg class="swoosh" viewBox="0 0 300 300" aria-hidden="true"><path d="M40 90 L240 40 M70 250 L260 140 M150 290 L270 230" /></svg>
+      <button class="play" data-choose="film" aria-label="Watch the film"><svg viewBox="0 0 200 200" aria-hidden="true"><path class="badge" d="M100 8l14 16 20-8 7 20 21 1-2 21 18 11-11 18 11 18-18 11 2 21-21 1-7 20-20-8-14 16-14-16-20 8-7-20-21-1 2-21-18-11 11-18-11-18 18-11-2-21 21-1 7-20 20 8z"/><path class="tri" d="M82 66l52 34-52 34z"/></svg></button>
+      <div class="gate-options">
         <button class="opt primary" data-choose="film">Watch the film <span>2:21</span></button>
         <button class="opt" data-choose="auto">Play the board <span>it scrolls itself</span></button>
         <button class="opt" data-choose="walk">Walk it myself <span>scroll, drag, tap</span></button>
       </div>
     </div>
-    <footer class="gate-foot"><span data-paintnote>drawing the team's table…</span><span>synthetic data only</span></footer>
+    <div class="cursors" data-cursors aria-hidden="true"></div>
+    <footer class="gate-foot"><span>Capstone II · City Exchange · Higher Colleges of Technology</span><span>poster day, 1 Dec 2026 · synthetic data only</span></footer>
   </div>
 
   <!-- the film: a chaptered cinema that works in any orientation -->
