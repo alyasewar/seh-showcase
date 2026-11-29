@@ -675,11 +675,13 @@ function controls() {
   const openGate = () => {
     stopAuto();
     lenis?.stop();
+    // release first: a release makes the cover inert, so it must never run after the cover is shown again
+    releaseGate?.();
+    releaseGate = null;
     gate.hidden = false;
     gate.inert = false;
     gsap.killTweensOf(gate);
     gsap.set(gate, { autoAlpha: 1 });
-    releaseGate?.();
     releaseGate = initGate(gate, { reduce });
   };
   $$("[data-backcover]").forEach((el) => el.addEventListener("click", (e) => { e.preventDefault(); openGate(); }));
@@ -705,7 +707,8 @@ function controls() {
       if (m) setTimeout(() => go(done(m)), 250);
     },
   });
-  const openFilm = () => cinema.open();
+  // a choice made earlier (walk, play) may have left the flag set without a film open; every new film closes to the cover
+  const openFilm = () => { closeFilmToBoard = false; cinema.open(); };
   const closeFilm = (toBoard = false) => { closeFilmToBoard = toBoard; cinema.close(); };
   $$('[href="#watch"], [data-watch]').forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); openFilm(); }));
 
@@ -804,6 +807,7 @@ function controls() {
   const choose = (how, fromGate) => {
     if (fromGate) {
       releaseGate?.();
+      releaseGate = null;
       if (reduce) gate.hidden = true;
       else gsap.to(gate, { autoAlpha: 0, duration: 0.25, onComplete: () => (gate.hidden = true) });
     }

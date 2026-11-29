@@ -93,6 +93,7 @@ function findSafeSpot(sheet, stamp, occupiedRects) {
 }
 
 export function initGate(gate, { reduce }) {
+  gate.inert = false;   // a previous release leaves the cover inert; showing it again must make it usable
   const outside = [...document.body.children].filter((element) => element !== gate && element instanceof HTMLElement && !element.inert);
   outside.forEach((element) => { element.inert = true; });
   const heading = gate.querySelector("h1");

@@ -362,7 +362,11 @@
 /* ── Sculpted Non-Rectangular Action Cluster with Pastel Luminous Hover Glows ── */
 .gate-sculpts {
   display: flex;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
+  row-gap: clamp(8px, 1.2vh, 14px);
+  max-inline-size: 640px;
+  position: relative;
+  z-index: 2;
   align-items: center;
   gap: clamp(10px, 1.4vw, 20px);
   margin-block-start: clamp(16px, 2.4vh, 28px);
@@ -594,7 +598,58 @@
   transform: rotate(-1deg) scale(0.97);
 }
 
-/* 4. Sculpted Octagonal Mist-Teal Stamp Medallion: GitHub */
+/* 4. Blush Luggage Tag: the product page */
+.gate-tag {
+  inline-size: clamp(156px, 13.4vw, 194px);
+  block-size: clamp(76px, 6.6vw, 90px);
+  flex: none;
+  display: grid;
+  place-items: center;
+  color: var(--g-ink);
+  transform: rotate(1.5deg);
+}
+
+.gate-tag .gate-glow {
+  stroke: var(--g-coral-glow);
+}
+
+.gate-tag .gate-shape-fill {
+  fill: var(--g-coral-soft);
+  stroke: var(--g-ink);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  transition: fill 180ms var(--g-ease), stroke 180ms var(--g-ease);
+}
+
+.gate-tag .gate-punch {
+  fill: var(--g-ground);
+  stroke: var(--g-ink);
+  stroke-width: 2.2;
+}
+
+.gate-tag-inner {
+  padding-inline-start: 26px;
+}
+
+.gate-tag .gate-sculpt-meta {
+  color: var(--g-cobalt);
+}
+
+@media (hover: hover) {
+  .gate-tag:hover:not(:active) {
+    transform: rotate(-1deg) translateY(-4px) scale(1.05);
+  }
+  .gate-tag:hover .gate-shape-fill {
+    fill: #fbd9d5;
+    stroke: var(--g-cobalt);
+  }
+}
+
+.gate-tag:active {
+  transform: rotate(1deg) scale(0.97);
+}
+
+/* 5. Sculpted Octagonal Mist-Teal Stamp Medallion: GitHub */
 .gate-octa {
   inline-size: clamp(78px, 6.8vw, 96px);
   block-size: clamp(78px, 6.8vw, 96px);
@@ -762,6 +817,11 @@
     block-size: 78px;
   }
 
+  .gate-tag {
+    inline-size: 158px;
+    block-size: 76px;
+  }
+
   .gate-octa {
     inline-size: 78px;
     block-size: 78px;
@@ -791,6 +851,8 @@
   .gate-cloud:active,
   .gate-tab-cut:hover:not(:active),
   .gate-tab-cut:active,
+  .gate-tag:hover:not(:active),
+  .gate-tag:active,
   .gate-octa:hover:not(:active),
   .gate-octa:active,
   .gate-stamp-btn:hover .gate-stamp-img,
