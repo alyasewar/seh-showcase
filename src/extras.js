@@ -4,7 +4,7 @@
 //  · paper-scrap confetti when the walk ends (canvas-confetti)
 //  · the board leans as a phone tilts (DeviceOrientation, no library)
 //  · visitor notes through GitHub Discussions (giscus), once the repo exists
-import { getStroke } from "perfect-freehand";
+import { buildPens, sketcher, strokePath } from "./ink.js";
 import Zdog from "zdog";
 import confetti from "canvas-confetti";
 
@@ -30,51 +30,28 @@ export async function askTilt() {
   }, { passive: true });
 }
 
-/* ── draw on the napkin ── */
-function svgPath(stroke) {
-  if (!stroke.length) return "";
-  const d = stroke.reduce((acc, [x0, y0], i, a) => { const [x1, y1] = a[(i + 1) % a.length]; acc.push(x0, y0, (x0 + x1) / 2, (y0 + y1) / 2); return acc; }, ["M", ...stroke[0], "Q"]);
-  return d.join(" ") + " Z";
-}
-const INKS = { biro: "#26307a", felt: "#c0233f", crayon: "#e7b21f" };
-function drawing({ board, viewport, toBoard, lenis, onChange }) {
+/* ── draw on the napkin: pick a marker in the dock, draw anywhere, tap it again to stop ── */
+function drawing({ board, viewport, toBoard, lenis }) {
   const layer = document.createElementNS(NS, "svg");
   layer.setAttribute("class", "ink"); layer.setAttribute("viewBox", `0 0 ${board.offsetWidth} ${board.offsetHeight}`);
   board.appendChild(layer);
-  const bar = $("[data-drawbar]"), toggle = $("[data-draw]");
-  let on = false, ink = "biro", cur = null, pts = [];
-  const saved = (() => { try { return JSON.parse(localStorage.getItem("napkin-ink") || "[]"); } catch { return []; } })();
+  const dock = $("[data-dock]"), undo = $("[data-undo]"), hint = $("[data-drawhint]");
+  let on = false, last = null;
   const strokes = [];
-  const add = (s) => { const p = document.createElementNS(NS, "path"); p.setAttribute("d", svgPath(getStroke(s.pts, opts(s)))); p.setAttribute("fill", INKS[s.ink]); if (s.ink === "crayon") p.setAttribute("opacity", ".7"); layer.appendChild(p); strokes.push({ s, p }); };
-  const opts = (s) => ({ size: s.ink === "crayon" ? 34 : s.ink === "felt" ? 14 : 7, thinning: s.ink === "crayon" ? 0.1 : 0.6, smoothing: 0.5, streamline: 0.45, simulatePressure: !s.pen });
-  const save = () => { try { localStorage.setItem("napkin-ink", JSON.stringify(strokes.map((x) => x.s).slice(-200))); } catch {} };
-  saved.forEach(add);
+  const save = () => { try { localStorage.setItem("napkin-ink2", JSON.stringify(strokes.map((x) => x.s).slice(-200))); } catch {} };
+  try { JSON.parse(localStorage.getItem("napkin-ink2") || "[]").forEach((s) => { const el = strokePath(s); layer.appendChild(el); strokes.push({ s, el }); }); } catch {}
   const set = (v) => {
-    on = v; document.body.classList.toggle("drawing", on); bar.hidden = !on;
-    toggle.setAttribute("aria-pressed", on); toggle.textContent = on ? "done" : "draw";
+    on = v; document.body.classList.toggle("drawing", on); dock.classList.toggle("is-drawing", on);
+    undo.hidden = !on; hint.hidden = !on;
     on ? lenis?.stop() : lenis?.start();
   };
-  toggle.addEventListener("click", () => set(!on));
-  bar.querySelectorAll("[data-inkc]").forEach((b) => b.addEventListener("click", () => { ink = b.dataset.inkc; bar.querySelectorAll("[data-inkc]").forEach((x) => x.classList.toggle("on", x === b)); }));
-  $("[data-undo]").addEventListener("click", () => { const x = strokes.pop(); x?.p.remove(); save(); });
-  $("[data-wipe]").addEventListener("click", () => { strokes.splice(0).forEach((x) => x.p.remove()); save(); });
-  viewport.addEventListener("pointerdown", (e) => {
-    if (!on || e.target.closest("button, a, .pile .n, .cmp")) return;
-    e.preventDefault(); viewport.setPointerCapture(e.pointerId);
-    const b = toBoard(e.clientX, e.clientY);
-    pts = [[b.x, b.y, e.pressure || 0.5]];
-    cur = { s: { ink, pen: e.pointerType === "pen", pts }, p: document.createElementNS(NS, "path") };
-    cur.p.setAttribute("fill", INKS[ink]); if (ink === "crayon") cur.p.setAttribute("opacity", ".7");
-    layer.appendChild(cur.p); onChange?.(ink);
+  const pens = buildPens($("[data-dockpens]"), {
+    tip: "bullet",
+    onTip: (t) => { if (on && t === last) set(false); else set(true); last = t; },
+    onInk: () => { if (!on) { set(true); last = pens.tip(); } },
   });
-  viewport.addEventListener("pointermove", (e) => {
-    if (!cur) return;
-    const b = toBoard(e.clientX, e.clientY);
-    pts.push([b.x, b.y, e.pressure || 0.5]);
-    cur.p.setAttribute("d", svgPath(getStroke(pts, opts(cur.s))));
-  });
-  const end = () => { if (!cur) return; strokes.push(cur); cur = null; save(); };
-  viewport.addEventListener("pointerup", end); viewport.addEventListener("pointercancel", end);
+  sketcher({ surface: viewport, layer, toLocal: toBoard, getTip: pens.tip, getInk: pens.ink, enabled: () => on, onStroke: (s, el) => { strokes.push({ s, el }); save(); } });
+  undo.addEventListener("click", () => { strokes.pop()?.el.remove(); save(); });
   addEventListener("keydown", (e) => { if (e.key === "Escape" && on) set(false); });
 }
 

@@ -7,6 +7,9 @@ import { sound } from "./sound.js";
 import { initGate } from "./gate.js";
 import { initCinema } from "./cinema.js";
 import { initExtras, tilt } from "./extras.js";
+import { highlight } from "@highlighters/core";
+import { initWall } from "./wall.js";
+import { startLive, liveSentence } from "./live.js";
 
 gsap.registerPlugin(ScrollTrigger);
 // Phones: the address bar showing or hiding must not re-measure the scroll and make the board jump.
@@ -147,18 +150,7 @@ function decorate() {
         u.appendChild(roughPaths(gen.line(30, 20, W - 40, 22, { roughness: 1.4, bowing: 2 }), { stroke: "#26307a", width: 2, opacity: 0.6 }));
       }
     }
-    if (d.t === "hl") {
-      const mark = el.querySelector("mark");
-      el.style.transform = "translate(-50%, -50%)"; // measure unrotated
-      const base = el.getBoundingClientRect();
-      const k = el.offsetWidth / base.width || 1; // undo the camera scale while measuring
-      for (const r of mark.getClientRects()) {
-        const x = (r.left - base.left) * k, y = (r.top - base.top) * k, w = r.width * k, h = r.height * k;
-        const s = overlay(el, x - 6, y, w + 12, h, "hatch");
-        s.appendChild(hatch(w + 12, h, el.dataset.felt));
-      }
-      el.style.transform = "";
-    }
+    if (d.t === "hl") el.dataset.ink = "pending"; // real marker ink from Highlighters, laid on after the build (inkHighlights)
     if (d.t === "strike") {
       const s = overlay(el, -W * 0.1, -320, W * 1.2, 380);
       s.appendChild(roughPaths(gen.line(20, 20, W * 1.1, 360, { roughness: 2.5 }), { stroke: "#c0233f", width: 12 }));
@@ -440,7 +432,6 @@ function enter(el, d, n, tl, at) {
       return 0.12;
     case "hl":
       tl.from(el, { y: -60, autoAlpha: 0, duration: 0.3, ease: "back.out(2)", onComplete: () => sound.tap() }, at);
-      drawIn(tl, $$(".hatch path", el), at + 0.3, 1.0, "felt", (p, t) => penAt(p, t, "felt", INK_OF[el.dataset.felt]));
       return lead + 0.8;
     case "erase": {
       // first try in pencil, scribbled out like a child would, then written properly
@@ -541,6 +532,25 @@ function build() {
 }
 
 /* ── drag the line between before and after; the sound switch ── */
+// Highlighter ink on the pinned quotes (@highlighters/core): measured once with the board at scale 1,
+// then each mark draws itself on when its quote comes into view.
+function inkHighlights() {
+  const keep = board.style.transform; board.style.transform = "none";
+  $$('.hl[data-ink="pending"]').forEach((el) => {
+    el.dataset.ink = "done";
+    const tf = el.style.transform; el.style.transform = "translate(-50%, -50%)"; // measure it straight
+    highlight(el.querySelector("mark"), {
+      color: "#ffd23f", opacity: 0.8, blendMode: "multiply", snap: "line", renderer: "svg",
+      tip: { type: "chisel", angle: 30, overshoot: 6, overshootJitter: 3, angleJitter: 1.5 },
+      ink: { flow: 0.55, streakiness: 0.35, feathering: 0.25, dryout: 0.12, startEndBuildup: 0.25 },
+      edge: { waviness: 1.6, roughness: 0.3, cap: "round" },
+      animation: { trigger: "in-view", threshold: 0.4, duration: 650, stagger: 140, easing: "ease-out" },
+    }, el);
+    el.style.transform = tf;
+  });
+  // the marks are drawn a frame or two later: keep the board at scale 1 until they are
+  requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(() => { board.style.transform = keep; render(); })));
+}
 function controls() {
   $$(".compare .cmp").forEach((cmp) => {
     const item = cmp.closest(".compare");
@@ -654,7 +664,6 @@ function controls() {
     const stopGate = initGate(gate, { reduce });
     $$("[data-choose]", gate).forEach((btn) => btn.addEventListener("click", () => setTimeout(stopGate, 400), { once: true }));
   }
-  $("[data-endindex]").addEventListener("click", () => toggle(true));
 
   $$(".pile .n").forEach((n) => {
     let p = null;
@@ -668,7 +677,34 @@ function controls() {
   initExtras({ board, viewport: $("[data-viewport]"), toBoard, lenis });
 
   const btn = $("[data-sound]");
-  btn.addEventListener("click", () => { const on = sound.toggle(); btn.setAttribute("aria-pressed", on); btn.textContent = on ? "sound on" : "sound off"; });
+  btn.addEventListener("click", () => { const on = sound.toggle(); btn.setAttribute("aria-pressed", on); btn.setAttribute("aria-label", on ? "Sound on" : "Sound off"); });
+  initWall({ lenis }); startLive(); liveSentence($("[data-endlive]"));
+
+  /* ── explore: after the walk, the board is yours to move and zoom ── */
+  const vp = $("[data-viewport]"), chip = $("[data-explorechip]");
+  let exploring = false;
+  const explore = (on) => {
+    exploring = on; document.body.classList.toggle("exploring", on); chip.hidden = !on;
+    if (on) { stopAuto(); lenis?.stop(); gsap.to(cam, { ...fitBox({ x0: 0, y0: 0, x1: BOARD.w, y1: BOARD.h }), r: 0, duration: 1.1, ease: "power3.inOut", onUpdate: render }); }
+    else { lenis?.start(); const t = tl.time(); tl.time(Math.max(0, t - 0.01), false); tl.time(t, false); render(); }
+  };
+  $$("[data-explore]").forEach((b) => b.addEventListener("click", () => explore(true)));
+  $("[data-exploreoff]").addEventListener("click", () => explore(false));
+  const zoomAt = (cx, cy, k) => { const a = toBoard(cx, cy); cam.s = Math.min(2.4, Math.max(0.05, cam.s * k)); const b = toBoard(cx, cy); cam.x += a.x - b.x; cam.y += a.y - b.y; render(); };
+  const ptrs = new Map(); let pinch = 0;
+  vp.addEventListener("pointerdown", (e) => { if (!exploring || document.body.classList.contains("drawing") || e.target.closest("button, a, .pile .n, .cmp")) return; vp.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY }); });
+  vp.addEventListener("pointermove", (e) => {
+    if (!ptrs.has(e.pointerId)) return;
+    const prev = ptrs.get(e.pointerId); ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (ptrs.size === 2) { const [p, q] = [...ptrs.values()], d = Math.hypot(p.x - q.x, p.y - q.y); if (pinch) zoomAt((p.x + q.x) / 2, (p.y + q.y) / 2, d / pinch); pinch = d; return; }
+    const a = (-cam.r * Math.PI) / 180, dx = e.clientX - prev.x, dy = e.clientY - prev.y;
+    cam.x -= (dx * Math.cos(a) - dy * Math.sin(a)) / cam.s; cam.y -= (dx * Math.sin(a) + dy * Math.cos(a)) / cam.s; render();
+  });
+  const up = (e) => { ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch = 0; };
+  vp.addEventListener("pointerup", up); vp.addEventListener("pointercancel", up);
+  vp.addEventListener("wheel", (e) => { if (!exploring) return; e.preventDefault(); if (e.ctrlKey || Math.abs(e.deltaY) > Math.abs(e.deltaX)) zoomAt(e.clientX, e.clientY, Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0015))); else { cam.x += e.deltaX / cam.s; render(); } }, { passive: false });
+  vp.addEventListener("dblclick", (e) => { if (exploring) zoomAt(e.clientX, e.clientY, 1.8); });
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && exploring && !document.body.classList.contains("drawing")) explore(false); });
 }
 
 document.fonts.ready.then(() => {
@@ -677,6 +713,7 @@ document.fonts.ready.then(() => {
   Promise.all([...imgs, ...sketches]).then(() => { decorate(); return new Promise((r) => setTimeout(r, 120)); }).then(() => {
     build();
     controls();
+    document.fonts.ready.then(() => setTimeout(inkHighlights, 400));
     ScrollTrigger.refresh();
     let rt;
     const rebuild = () => { clearTimeout(rt); rt = setTimeout(() => { const y = scrollY; build(); ScrollTrigger.refresh(); scrollTo(0, y); }, 200); };
