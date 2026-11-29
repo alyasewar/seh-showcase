@@ -649,7 +649,109 @@
   transform: rotate(1deg) scale(0.97);
 }
 
-/* 5. Sculpted Octagonal Mist-Teal Stamp Medallion: GitHub */
+/* 5. Game cartridge: the branch game */
+.gate-cart {
+  inline-size: clamp(116px, 9.6vw, 140px);
+  block-size: clamp(94px, 7.8vw, 112px);
+  flex: none;
+  display: grid;
+  place-items: center;
+  color: var(--g-ink);
+  transform: rotate(-3deg);
+}
+
+.gate-cart .gate-glow {
+  stroke: var(--g-sky-glow);
+}
+
+.gate-cart .gate-shape-fill {
+  fill: var(--g-cobalt);
+  stroke: var(--g-ink);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  transition: fill 180ms var(--g-ease), stroke 180ms var(--g-ease);
+}
+
+.gate-cart-ridges {
+  fill: none;
+  stroke: var(--g-sky);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+.gate-cart-label {
+  fill: var(--g-butter);
+  stroke: var(--g-ink);
+  stroke-width: 2;
+  transition: fill 180ms var(--g-ease);
+}
+
+.gate-cart-pins {
+  stroke: var(--g-butter-glow);
+  stroke-width: 4;
+  stroke-linecap: square;
+}
+
+.gate-cart-inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding-block-start: 10px;
+  text-align: center;
+}
+
+.gate-cart .gate-sculpt-label {
+  font-size: clamp(12px, 1vw, 14px);
+  white-space: nowrap;
+}
+
+.gate-cart .gate-sculpt-meta {
+  color: var(--g-coral);
+  font-size: 11px;
+}
+
+/* a tiny d-pad and button, drawn with two bars */
+.gate-cart-pad {
+  position: relative;
+  inline-size: 16px;
+  block-size: 16px;
+  margin-block-end: 2px;
+}
+
+.gate-cart-pad i {
+  position: absolute;
+  inset: 6px 0;
+  background: var(--g-ink);
+  border-radius: 1px;
+}
+
+.gate-cart-pad i + i {
+  inset: 0 6px;
+}
+
+@media (hover: hover) {
+  .gate-cart:hover:not(:active) {
+    transform: rotate(2deg) translateY(-6px) scale(1.06);
+  }
+  .gate-cart:hover .gate-shape-fill {
+    fill: #3a63cc;
+  }
+  .gate-cart:hover .gate-cart-label {
+    fill: #ffeda8;
+  }
+  .gate-cart:hover .gate-sculpt-meta {
+    color: var(--g-cobalt);
+  }
+}
+
+/* pressing it pushes the cartridge into the slot */
+.gate-cart:active {
+  transform: rotate(-3deg) translateY(5px) scale(0.97);
+}
+
+/* 6. Sculpted Octagonal Mist-Teal Stamp Medallion: GitHub */
 .gate-octa {
   inline-size: clamp(78px, 6.8vw, 96px);
   block-size: clamp(78px, 6.8vw, 96px);
@@ -822,6 +924,11 @@
     block-size: 76px;
   }
 
+  .gate-cart {
+    inline-size: 118px;
+    block-size: 96px;
+  }
+
   .gate-octa {
     inline-size: 78px;
     block-size: 78px;
@@ -853,6 +960,8 @@
   .gate-tab-cut:active,
   .gate-tag:hover:not(:active),
   .gate-tag:active,
+  .gate-cart:hover:not(:active),
+  .gate-cart:active,
   .gate-octa:hover:not(:active),
   .gate-octa:active,
   .gate-stamp-btn:hover .gate-stamp-img,
