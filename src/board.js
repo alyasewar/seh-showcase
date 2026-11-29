@@ -321,7 +321,9 @@ function windowsFor(id) {
   const idx = ITEMS.map((d, n) => n).filter((n) => ITEMS[n].ch === id && els[n].style.display !== "none");
   // desktop: one view per chapter. phone: close-up pieces, so the writing stays readable
   const ps = phoneScale();
-  const visH = ps ? (innerHeight - 200) / ps : Infinity, visW = ps ? (innerWidth - 60) / ps : Infinity;
+  // desktop too: never shrink a chapter below a readable size; a taller one is walked in two views
+  const dm = 0.5 * Math.min(innerHeight / 900, innerWidth / 1440);
+  const visH = ps ? (innerHeight - 200) / ps : (innerHeight - 200) / dm, visW = ps ? (innerWidth - 60) / ps : (innerWidth - 140) / dm;
   const sorted = idx.slice().sort((a, b) => boxes[a].y0 - boxes[b].y0);
   const groups = [];
   for (const n of sorted) {
@@ -385,7 +387,7 @@ function enter(el, d, n, tl, at) {
   switch (d.t) {
     case "mk": {
       const big = d.size >= 80;
-      tl.set(el, { autoAlpha: 1 }, at);
+      tl.fromTo(el, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.01 }, at); // hidden until its turn, ink and all
       writeIn(tl, el.querySelector(".write"), at, writeTime(d.text.length), big || d.color !== "black" && d.color ? "biro" : "pencil");
       if (!big) return lead + 0.3;
       const t1 = at + writeTime(d.text.length);

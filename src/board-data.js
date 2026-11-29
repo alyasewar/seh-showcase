@@ -77,10 +77,10 @@ export const ITEMS = [
   // 7 · teamwork
   { t: "mk", ch: "c7", x: 4780, y: 2140, size: 92, color: "black", text: "7 · Six people, one board" },
   { t: "pin", ch: "c7", x: 4150, y: 2600, w: 560, rot: -3, src: "./board/real-team-1.webp", cap: "working sessions, together" },
-  { t: "pin", ch: "c7", x: 4880, y: 2560, w: 430, rot: 2, src: "./board/real-meet.webp", cap: "and on Google Meet" },
+  { t: "pin", ch: "c7", x: 4880, y: 2640, w: 470, rot: 2, src: "./board/real-meet.webp", cap: "and on Google Meet" },
   { t: "pin", ch: "c7", x: 5560, y: 2640, w: 540, rot: 3, src: "./board/real-team-2.webp", cap: "writing it up" },
-  { t: "pile", ch: "c7", x: 5420, y: 3220, w: 760, h: 420, notes: ["who owns the stand-in?", "rename it? WPS Next / SEH", "AWS → out", "Textract reads no Arabic", "PR before merge!", "rewind the film 30 days", "A0 or A1?", "Today = one list", "no purple!!", "synthetic data only", "count real things, no %", "CI flaky → 3 runners", "poster day 1 Dec", "who presents what?"] },
-  { t: "feed", ch: "c7", x: 4250, y: 3230, w: 720, lines: [
+  { t: "pile", ch: "c7", x: 5400, y: 3260, w: 820, h: 440, notes: ["who owns the stand-in?", "rename it? WPS Next / SEH", "AWS → out", "Textract reads no Arabic", "PR before merge!", "rewind the film 30 days", "A0 or A1?", "Today = one list", "no purple!!", "synthetic data only", "count real things, no %", "CI flaky → 3 runners", "poster day 1 Dec", "who presents what?"] },
+  { t: "feed", ch: "c7", x: 4300, y: 3260, w: 860, lines: [
     ["05 Nov", "gh", "Maitha opened #76 · WPS Next threat model (PRO-222)"],
     ["06 Nov", "gh", "merged #45 · AWS is out, hosting decided (ADR 0009)"],
     ["06 Nov", "ln", "PRO-256 · five wrong Emirates ID digits lock the acknowledgement"],
@@ -158,7 +158,7 @@ export const ITEMS = [
   { t: "mk", ch: "c8", x: 2380, y: 2260, size: 44, color: "red", rot: -6, text: "every change, reviewed" },
   { t: "mk", ch: "c9", x: 600, y: 2240, size: 44, color: "blue", rot: -5, text: "never overwrite a draft" },
   { t: "hl", ch: "c1", x: 820, y: 1520, w: 640, text: "The layer reads SYMEX. It never writes to it." },
-  { t: "hl", ch: "c7", x: 5500, y: 2380, w: 520, text: "94 issues on Linear, shared by six of us." },
+  { t: "hl", ch: "c7", x: 4900, y: 2330, w: 560, text: "94 issues on Linear, shared by six of us." },
   { t: "hl", ch: "c9", x: 880, y: 3330, w: 480, text: "Draft 1 to the final cut: 2 minutes 21." },
 
   // pencil sketches by Sol, revealed by scribbling
