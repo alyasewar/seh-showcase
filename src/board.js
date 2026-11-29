@@ -8,7 +8,6 @@ import { initGate } from "./gate.js";
 import { initCinema } from "./cinema.js";
 import { initExtras, tilt } from "./extras.js";
 import { highlight } from "@highlighters/core";
-import { initWall } from "./wall.js";
 import { startLive, liveSentence } from "./live.js";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -43,7 +42,7 @@ svg.setAttribute("viewBox", `0 0 ${BOARD.w} ${BOARD.h}`);
   const inner = pts.map((p) => p.replace(/px/g, "")).join(" ");
   const f = document.createElementNS(NS, "svg");
   f.setAttribute("class", "deckle"); f.setAttribute("viewBox", `-60 -60 ${W + 120} ${H + 120}`); f.setAttribute("preserveAspectRatio", "none"); f.setAttribute("aria-hidden", "true");
-  f.innerHTML = `<path fill="#3a2d22" fill-rule="evenodd" d="M-60 -60 H${W + 60} V${H + 60} H-60 Z M${inner.split(" ").reduce((a, v, i) => a + (i % 2 ? "," : (i ? " L" : "")) + v, "")} Z" />`;
+  f.innerHTML = `<path fill="#ebe5d8" fill-rule="evenodd" d="M-60 -60 H${W + 60} V${H + 60} H-60 Z M${inner.split(" ").reduce((a, v, i) => a + (i % 2 ? "," : (i ? " L" : "")) + v, "")} Z" />`;
   board.appendChild(f);
 })();
 
@@ -72,12 +71,11 @@ function overlay(parent, x, y, w, h, cls = "rough") {
   parent.appendChild(s);
   return s;
 }
-// a felt-tip highlighter scribble across a box: zigzag strokes, slightly wet
-// Napkin system: the marker highlight is always the one yellow
-const FELT = ["#f2c230", "#f2c230", "#f2c230", "#f2c230"];
-const INK_OF = { "#f2c230": "y", "#e0507a": "p", "#6f9fe8": "b", "#f08a3a": "o" };
+// Varied pastel risograph marker highlights (blue, mint-green, blush coral-red, warm apricot-orange — never all yellow!)
+const FELT = ["#b8d2fa", "#bde4d4", "#f5b8bc", "#fad0a7"];
+const INK_OF = { "#b8d2fa": "b", "#bde4d4": "g", "#f5b8bc": "p", "#fad0a7": "o" };
 function hatch(w, h, color) {
-  return roughPaths(gen.rectangle(4, h * 0.16, w - 8, h * 0.72, { stroke: "none", fill: color, fillStyle: "zigzag", hachureAngle: -62, hachureGap: Math.max(5, h * 0.12), fillWeight: Math.max(3, h * 0.13), roughness: 2.2, bowing: 2 }), { stroke: color, width: Math.max(3, h * 0.13), opacity: 0.72 });
+  return roughPaths(gen.rectangle(4, h * 0.16, w - 8, h * 0.72, { stroke: "none", fill: color, fillStyle: "zigzag", hachureAngle: -62, hachureGap: Math.max(5, h * 0.12), fillWeight: Math.max(3, h * 0.13), roughness: 2.2, bowing: 2 }), { stroke: color, width: Math.max(3, h * 0.13), opacity: 0.78 });
 }
 
 /* split every text node into one span per letter, so letters can crumble */
@@ -111,12 +109,12 @@ const els = ITEMS.map((d, n) => {
       el.classList.add(d.size >= 80 ? "big" : "small", d.color); el.style.fontSize = `${d.size}px`;
       if (/^[\dQ→\s]+$/.test(d.text)) el.classList.add("num");
       el.innerHTML = `<span class="write">${d.text}</span>`;
-      if (d.size >= 80) el.dataset.felt = FELT[feltN++ % 4];
+      if (d.size >= 80) el.dataset.felt = d.felt || FELT[feltN++ % FELT.length];
       break;
     case "pin": el.innerHTML = `<img src="${d.src}" alt="${d.cap}" /><div class="cap">${d.cap}</div>`; break;
     case "sketch": el.innerHTML = `<div class="frame"></div><div class="cap"><span class="write">${d.cap}</span></div>`; break;
-    case "note": el.classList.add(d.color); el.innerHTML = d.text; break;
-    case "hl": el.dataset.felt = FELT[feltN++ % 4]; el.innerHTML = `<mark>${d.text}</mark>`; break;
+    case "note": el.classList.add(d.color === "yellow" ? (n % 2 ? "mint" : "apricot") : d.color); el.innerHTML = d.text; break;
+    case "hl": el.dataset.felt = d.felt || FELT[feltN++ % FELT.length]; el.innerHTML = `<mark>${d.text}</mark>`; break;
     case "erase": el.style.fontSize = `${d.size}px`; el.innerHTML = `<span class="wrong"><span class="write">${d.wrong}</span></span><span class="right ${d.color} write">${d.right}</span>`; break;
     case "video":
       el.innerHTML = `<video src="./film/teaser.mp4" poster="./film/poster.jpg" muted loop playsinline preload="metadata"></video><span class="tagline">preview · no sound</span><button class="play" aria-label="Play the film with sound"></button><div class="cap"><span>${d.cap}</span><span>English, Arabic subtitles</span></div>`;
@@ -124,7 +122,7 @@ const els = ITEMS.map((d, n) => {
     case "strike": el.innerHTML = `<span class="write">${d.text}</span>`; break;
     case "receipt": el.innerHTML = `<h4>MERGED · github.com</h4>${d.lines.map((l) => `<p>${l}</p>`).join("")}`; break;
     case "compare": el.innerHTML = `<div class="cmp"><img src="${d.before}" alt="Today screen before the redesign" /><div class="after"><img src="${d.after}" alt="Today screen after the redesign" /></div><i class="knob"></i><div class="tags"><span>before</span><span>after</span></div></div><div class="cap">${d.cap}</div>`; break;
-    case "link": el.href = d.href; el.innerHTML = `<span class="write">${d.text}</span>`; el.dataset.felt = FELT[feltN++ % 4]; break;
+    case "link": el.href = d.href; el.innerHTML = `<span class="write">${d.text}</span>`; el.dataset.felt = d.felt || FELT[feltN++ % FELT.length]; break;
     case "box": el.style.width = `${d.w}px`; el.style.height = `${d.h}px`; break;
     case "pile":
       el.style.height = `${d.h}px`;
@@ -150,25 +148,25 @@ function decorate() {
       s.appendChild(hatch(W + 20, H * 0.9, el.dataset.felt));
       if (d.t === "mk") {
         const u = overlay(el, 0, H - 6, W, 30);
-        u.appendChild(roughPaths(gen.line(6, 8, W - 6, 10, { roughness: 1.6, bowing: 3 }), { stroke: "#26307a", width: 3 }));
-        u.appendChild(roughPaths(gen.line(30, 20, W - 40, 22, { roughness: 1.4, bowing: 2 }), { stroke: "#26307a", width: 2, opacity: 0.6 }));
+        u.appendChild(roughPaths(gen.line(6, 8, W - 6, 10, { roughness: 1.6, bowing: 3 }), { stroke: "#284fb5", width: 3 }));
+        u.appendChild(roughPaths(gen.line(30, 20, W - 40, 22, { roughness: 1.4, bowing: 2 }), { stroke: "#284fb5", width: 2, opacity: 0.6 }));
       }
     }
     if (d.t === "hl") el.dataset.ink = "pending"; // real marker ink from Highlighters, laid on after the build (inkHighlights)
     if (d.t === "strike") {
       const s = overlay(el, -W * 0.1, -320, W * 1.2, 380);
-      s.appendChild(roughPaths(gen.line(20, 20, W * 1.1, 360, { roughness: 2.5 }), { stroke: "#c0233f", width: 12 }));
-      s.appendChild(roughPaths(gen.line(W * 1.1, 30, 30, 350, { roughness: 2.5 }), { stroke: "#c0233f", width: 12 }));
+      s.appendChild(roughPaths(gen.line(20, 20, W * 1.1, 360, { roughness: 2.5 }), { stroke: "#e26d72", width: 12 }));
+      s.appendChild(roughPaths(gen.line(W * 1.1, 30, 30, 350, { roughness: 2.5 }), { stroke: "#e26d72", width: 12 }));
     }
     if (d.t === "box") {
       const s = overlay(el, -20, -20, d.w + 40, d.h + 40);
-      s.appendChild(roughPaths(gen.ellipse((d.w + 40) / 2, (d.h + 40) / 2, d.w, d.h, { roughness: 2.2, bowing: 3 }), { stroke: "#c0233f", width: 9 }));
+      s.appendChild(roughPaths(gen.ellipse((d.w + 40) / 2, (d.h + 40) / 2, d.w, d.h, { roughness: 2.2, bowing: 3 }), { stroke: "#e26d72", width: 9 }));
     }
     if (d.t === "erase") {
       const wrong = el.querySelector(".wrong"), w = wrong.offsetWidth, h = wrong.offsetHeight;
       const s = overlay(wrong, -w * 0.04, 0, w * 1.08, h, "scrib");
       const pts = []; for (let k = 0; k <= 14; k++) pts.push([w * 0.04 + (k / 14) * w, h * (k % 2 ? 0.72 : 0.34) + rand(-6, 6)]);
-      s.appendChild(roughPaths(gen.linearPath(pts, { roughness: 1.8 }), { stroke: "#c0233f", width: Math.max(4, h * 0.07) }));
+      s.appendChild(roughPaths(gen.linearPath(pts, { roughness: 1.8 }), { stroke: "#e26d72", width: Math.max(4, h * 0.07) }));
     }
     if ((d.t === "pin" || d.t === "compare" || d.t === "video") && !el.dataset.waved) wave(el);
     if (d.t === "sketch" && !el.dataset.built) sketch(el, d);
@@ -215,19 +213,19 @@ function wave(el) {
     const sp = small.getContext("2d"); sp.drawImage(img, 0, 0, cols, rows);
     let px; try { px = sp.getImageData(0, 0, cols, rows).data; } catch { cv.remove(); return; }
     const glyph = document.createElement("canvas"); glyph.width = W; glyph.height = H;
-    const gp = glyph.getContext("2d"); gp.fillStyle = "#f2ede3"; gp.fillRect(0, 0, W, H); gp.font = `${cell + 1}px Typeka, monospace`; gp.textBaseline = "top";
+    const gp = glyph.getContext("2d"); gp.fillStyle = "#fbf7ef"; gp.fillRect(0, 0, W, H); gp.font = `${cell + 1}px Typeka, monospace`; gp.textBaseline = "top";
     let k = 0;
     for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
       const i = (r * cols + c) * 4, v = 0.21 * px[i] + 0.72 * px[i + 1] + 0.07 * px[i + 2];
       if (v > 235) continue;
-      gp.fillStyle = v < 90 ? "#26307a" : v < 170 ? "#55555a" : "#a9a49a";
+      gp.fillStyle = v < 90 ? "#284fb5" : v < 170 ? "#525d78" : "#b8b2a5";
       gp.fillText(DIGITS[k++ % DIGITS.length], c * cell, r * cell);
     }
     const p = cv.getContext("2d");
     el._wave = (t) => {
       if (t >= 1) { cv.style.display = "none"; return; }
       cv.style.display = "block";
-      p.fillStyle = "#f2ede3"; p.fillRect(0, 0, W, H);
+      p.fillStyle = "#fbf7ef"; p.fillRect(0, 0, W, H);
       for (let y = 0; y < H; y += 4) {
         const g = Math.abs(y / H - 0.5), local = Math.min(1, Math.max(0, (t * 1.4 - g * 0.4)));
         const lift = Math.sin(local * Math.PI), dx = Math.round(Math.sin(g * 22 - t * 9) * lift * 26);
@@ -361,11 +359,30 @@ gsap.ticker.add(() => { if (Math.abs(tilt.x) + Math.abs(tilt.y) > 0.05) render()
 const REVEAL = "inset(-300% -50% -300% -50%)";
 const writeTime = (len) => Math.min(1.1, 0.35 + len * 0.02);
 function drawIn(tl, paths, at, dur, kind, onEach) {
-  paths.forEach((p) => { const L = p.getTotalLength(); p.style.strokeDasharray = `${L}`; p.style.strokeDashoffset = `${L}`; });
+  // Hide every path until its stroke actually starts (prevents round stroke-linecap dots appearing before scratching!)
+  paths.forEach((p) => {
+    const L = p.getTotalLength();
+    p.style.strokeDasharray = `${L}`;
+    p.style.strokeDashoffset = `${L}`;
+    p.style.visibility = "hidden";
+  });
   const tw = { p: 0 };
   tl.to(tw, { p: 1, duration: dur, ease: "none", onUpdate: () => {
     const n = paths.length, f = tw.p * n, i = Math.min(n - 1, Math.floor(f));
-    paths.forEach((p, k) => { const L = parseFloat(p.style.strokeDasharray); p.style.strokeDashoffset = k < i ? 0 : k > i ? L : L * (1 - (f - i)); });
+    paths.forEach((p, k) => {
+      const L = parseFloat(p.style.strokeDasharray);
+      if (tw.p <= 0.001 || k > i) {
+        p.style.visibility = "hidden";
+        p.style.strokeDashoffset = `${L}`;
+      } else if (k < i) {
+        p.style.visibility = "visible";
+        p.style.strokeDashoffset = "0";
+      } else {
+        const seg = f - i;
+        p.style.visibility = seg > 0.004 ? "visible" : "hidden";
+        p.style.strokeDashoffset = `${L * (1 - seg)}`;
+      }
+    });
     if (tw.p > 0.001 && tw.p < 0.999 && onEach) onEach(paths[i], f - i);
   } }, at);
 }
@@ -486,12 +503,14 @@ function enter(el, d, n, tl, at) {
 }
 
 /* ── one scrubbed timeline follows the thread across the board ── */
-const NAMES = { end: "the napkin", all: "the napkin", c1: "1 · the brief", c2: "2 · the branch", c3: "3 · the name", c4: "4 · the cloud", c4b: "4 · the stack", c5: "5 · usable", c6: "6 · redraw", c7: "7 · the team", c8: "8 · the build", c9: "9 · the film", c10: "10 · the poster", c10b: "10 · the poster", c11: "11 · poster day" };
+const NAMES = { end: "poster day", all: "the board", c1: "1 · the brief", c2: "2 · the branch", c3: "3 · the name", c4: "4 · the cloud", c4b: "4 · the stack", c5: "5 · usable", c6: "6 · redraw", c7: "7 · the team", c8: "8 · the build", c9: "9 · the film", c10: "10 · the poster", c10b: "10 · the poster", c11: "11 · poster day" };
 let tl, marks = [], views = [];
 function label() {
   const now = tl.time(); let id = STOPS[0].id;
   for (const m of marks) if (now >= m.t) id = m.id;
   $("[data-chapter]").textContent = NAMES[id] || "";
+  const activeKey = id === "c4b" ? "c4" : id === "c10b" ? "c10" : id;
+  $$(".dk-num").forEach((b) => b.classList.toggle("is-active", b.dataset.go === activeKey));
 }
 function build() {
   tl?.scrollTrigger?.kill(); tl?.kill();
@@ -546,11 +565,12 @@ function build() {
 // then each mark draws itself on when its quote comes into view.
 function inkHighlights() {
   const keep = board.style.transform; board.style.transform = "none";
-  $$('.hl[data-ink="pending"]').forEach((el) => {
+  const quoteColors = ["#b8d2fa", "#bde4d4", "#f5b8bc", "#fad0a7"];
+  $$('.hl[data-ink="pending"]').forEach((el, idx) => {
     el.dataset.ink = "done";
     const tf = el.style.transform; el.style.transform = "translate(-50%, -50%)"; // measure it straight
     highlight(el.querySelector("mark"), {
-      color: "#ffd23f", opacity: LITE ? 0.55 : 0.8, blendMode: LITE ? "normal" : "multiply", snap: "line", renderer: LITE ? "css" : "svg",
+      color: el.dataset.felt || quoteColors[idx % quoteColors.length], opacity: LITE ? 0.62 : 0.78, blendMode: "normal", snap: "line", renderer: LITE ? "css" : "svg",
       tip: { type: "chisel", angle: 30, overshoot: 6, overshootJitter: 3, angleJitter: 1.5 },
       ink: { flow: 0.55, streakiness: 0.35, feathering: 0.25, dryout: 0.12, startEndBuildup: 0.25 },
       edge: { waviness: 1.6, roughness: 0.3, cap: "round" },
@@ -580,10 +600,22 @@ function controls() {
     io.observe(box);
   });
 
-  // index curtain: four bands drop, then the chapter list
+  // index curtain: four pastel bands drop, then the chapter list; also populate numbered 1 2 3 4... bottom dock
   const cur = $("[data-curtain]"), nav = $("[data-nav]"), idx = $("[data-index]");
   const chapters = marks.filter((m, i, a) => m.id !== "all" && m.id !== "end" && m.id !== "c10b" && a.findIndex((x) => NAMES[x.id] === NAMES[m.id]) === i);
   nav.innerHTML = chapters.map((m) => { const [n, ...rest] = NAMES[m.id].split(" · "); return `<a href="#${m.id}" data-go="${m.id}"><b>${rest.length ? n.padStart(2, "0") : "—"}</b>${rest.join(" · ") || n}</a>`; }).join("");
+  const dockNums = $("[data-docknums]");
+  const uniqueNumChapters = chapters.filter((m) => m.id !== "c4b");
+  if (dockNums) {
+    dockNums.innerHTML = uniqueNumChapters.map((m, i) => `<button type="button" class="dk-num" data-go="${m.id}" aria-label="${NAMES[m.id]}">${i + 1}</button>`).join("");
+    dockNums.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-go]");
+      if (!b) return;
+      stopAuto();
+      const m = marks.find((x) => x.id === b.dataset.go);
+      if (m) go(done(m));
+    });
+  }
   const open = gsap.timeline({ paused: true })
     .to(".curtain i", { yPercent: 101, duration: 0.33, ease: "power3.out", stagger: 0.05 })
     .to(nav, { opacity: 1, y: 0, duration: 0.25 }, 0.25)
@@ -629,46 +661,126 @@ function controls() {
   $("[data-whole]").addEventListener("click", () => go(0));
   $("[data-restart]").addEventListener("click", () => go(0));
 
+  /* ── the gate (cover page): film closes back to cover unless jumping to the board ── */
+  const gate = $("[data-gate]");
+  const skipGate = location.hash === "#walk";
+  gate.hidden = skipGate;
+  let releaseGate = skipGate ? null : initGate(gate, { reduce });
+  if (!skipGate) lenis?.stop();
+  if (LITE) {
+    const autoMeta = $("[data-gate-autometa]");
+    if (autoMeta) autoMeta.textContent = "auto · best on phone ▶";
+  }
+
+  const openGate = () => {
+    stopAuto();
+    lenis?.stop();
+    gate.hidden = false;
+    gate.inert = false;
+    gsap.killTweensOf(gate);
+    gsap.set(gate, { autoAlpha: 1 });
+    releaseGate?.();
+    releaseGate = initGate(gate, { reduce });
+  };
+  $$("[data-backcover]").forEach((el) => el.addEventListener("click", (e) => { e.preventDefault(); openGate(); }));
+
   /* ── the film, full screen ── */
+  let closeFilmToBoard = false;
   const cinema = initCinema({
     src: "./film/film-en.mp4",
     onOpen: () => { stopAuto(); lenis?.stop(); $$(".video video").forEach((v) => v.pause()); },
-    onClose: () => lenis?.start(),
+    onClose: () => {
+      if (closeFilmToBoard) {
+        closeFilmToBoard = false;
+        lenis?.start();
+      } else {
+        openGate();
+      }
+    },
     // a pin in the film jumps to its evidence on the board
-    onJump: (id) => { cinema.close(); const m = marks.find((x) => x.id === id); if (m) setTimeout(() => go(done(m)), 250); },
+    onJump: (id) => {
+      closeFilmToBoard = true;
+      cinema.close();
+      const m = marks.find((x) => x.id === id);
+      if (m) setTimeout(() => go(done(m)), 250);
+    },
   });
   const openFilm = () => cinema.open();
-  const closeFilm = () => cinema.close();
+  const closeFilm = (toBoard = false) => { closeFilmToBoard = toBoard; cinema.close(); };
   $$('[href="#watch"], [data-watch]').forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); openFilm(); }));
 
-  /* ── film mode: the board plays itself, pausing on each finished chapter ── */
-  const auto = $("[data-auto]"), autoBtn = $("[data-auto-toggle]"), autoLbl = $("[data-auto-label]"), speedBtn = $("[data-auto-speed]");
-  let playing = false, paused = false, speed = 1, hold = 0, autoT = 0;
+  /* ── auto-scroll / guided autoplay (smooth on both desktop and mobile!) ── */
+  const auto = $("[data-auto]"), autoBtn = $("[data-auto-toggle]"), autoLbl = $("[data-auto-label]"), speedBtn = $("[data-auto-speed]"), dockAuto = $("[data-dockauto]");
+  let playing = false, paused = false, speed = 1, hold = 0, autoT = 0, liteTimer = null;
   const stops = () => (LITE ? [...new Set([...views, ...live().map((m) => done(m))])].sort((x, y) => x - y) : live().map((m) => done(m)));
-  function stopAuto() { if (!playing) return; playing = false; gsap.ticker.remove(stepAuto); auto.hidden = true; }
+  const syncDockAuto = () => {
+    if (!dockAuto) return;
+    dockAuto.setAttribute("aria-pressed", String(playing));
+    dockAuto.textContent = playing ? "❚❚ stop" : "▶ auto";
+  };
+  function stopAuto() {
+    if (!playing) return;
+    playing = false;
+    clearTimeout(liteTimer);
+    liteTimer = null;
+    gsap.ticker.remove(stepAuto);
+    auto.hidden = true;
+    syncDockAuto();
+  }
+  function scheduleLiteNext() {
+    if (!playing || paused) return;
+    const pts = stops();
+    const next = pts.find((t) => t > tl.time() + 0.08);
+    if (next === undefined) {
+      glide(tl.duration(), 1.2);
+      liteTimer = setTimeout(() => stopAuto(), 1300);
+      return;
+    }
+    autoLbl.textContent = ($("[data-chapter]").textContent || "playing").replace(" · ", " — ");
+    glide(next, Math.max(0.8, 1.35 / speed));
+    const pauseMs = Math.round((2700 / speed) + (1350 / speed));
+    liteTimer = setTimeout(() => {
+      if (playing && !paused) autoLbl.textContent = "reading…";
+      scheduleLiteNext();
+    }, pauseMs);
+  }
   function startAuto(fromTop) {
     playing = true; paused = false; auto.hidden = false; autoBtn.textContent = "❚❚"; autoBtn.setAttribute("aria-label", "Pause");
+    syncDockAuto();
     autoT = fromTop ? 0 : tl.time(); hold = 0;
     if (fromTop) { LITE ? tl.time(0) : lenis?.scrollTo(0, { immediate: true, force: true }); }
     lenis?.start();
-    gsap.ticker.remove(stepAuto); gsap.ticker.add(stepAuto);
+    clearTimeout(liteTimer);
+    gsap.ticker.remove(stepAuto);
+    if (LITE) {
+      liteTimer = setTimeout(scheduleLiteNext, fromTop ? 900 : 250);
+    } else {
+      gsap.ticker.add(stepAuto);
+    }
   }
   function stepAuto(_, dt) {
     if (paused) return;
     const sec = Math.min(0.05, dt / 1000);
     if (hold > 0) { hold -= sec; autoLbl.textContent = "reading…"; return; }
     const next = stops().find((t) => t > autoT + 0.01);
-    autoT += sec * 0.85 * speed;
-    if (next !== undefined && autoT >= next) { autoT = next; hold = 2.6 / speed; }
-    if (autoT >= tl.duration()) { autoT = tl.duration(); LITE ? tl.time(autoT) : lenis?.scrollTo(yOf(autoT), { immediate: true, force: true }); stopAuto(); return; }
-    if (LITE) tl.time(autoT);
-    else lenis ? lenis.scrollTo(yOf(autoT), { immediate: true, force: true }) : scrollTo(0, yOf(autoT));
+    autoT += sec * 0.9 * speed;
+    if (next !== undefined && autoT >= next) { autoT = next; hold = 2.4 / speed; }
+    if (autoT >= tl.duration()) { autoT = tl.duration(); lenis?.scrollTo(yOf(autoT), { immediate: true, force: true }); stopAuto(); return; }
+    lenis ? lenis.scrollTo(yOf(autoT), { immediate: true, force: true }) : scrollTo(0, yOf(autoT));
     autoLbl.textContent = $("[data-chapter]").textContent.replace(" · ", " — ");
   }
-  autoBtn.addEventListener("click", () => { paused = !paused; autoBtn.textContent = paused ? "▶" : "❚❚"; autoBtn.setAttribute("aria-label", paused ? "Play" : "Pause"); if (paused) autoLbl.textContent = "paused"; });
-  speedBtn.addEventListener("click", () => { speed = speed === 1 ? 1.6 : speed === 1.6 ? 0.6 : 1; speedBtn.textContent = `${speed}x`; });
+  autoBtn.addEventListener("click", () => {
+    paused = !paused;
+    autoBtn.textContent = paused ? "▶" : "❚❚";
+    autoBtn.setAttribute("aria-label", paused ? "Play" : "Pause");
+    if (paused) { clearTimeout(liteTimer); autoLbl.textContent = "paused"; }
+    else if (LITE) scheduleLiteNext();
+  });
+  speedBtn.addEventListener("click", () => { speed = speed === 1 ? 1.5 : speed === 1.5 ? 0.75 : 1; speedBtn.textContent = `${speed}x`; });
   $("[data-auto-stop]").addEventListener("click", stopAuto);
-  // a visitor who scrolls, swipes or presses a key takes over
+  dockAuto?.addEventListener("click", () => (playing ? stopAuto() : startAuto(false)));
+
+  // mobile swipe + tap navigation (smooth and forgiving)
   if (LITE) {
     const vp = $("[data-viewport]"); let y0 = null, x0 = 0, t0 = 0;
     const step = (dir) => {
@@ -677,33 +789,36 @@ function controls() {
       const t = dir > 0 ? pts.find((x) => x > now + 0.05) : [...pts].reverse().find((x) => x < now - 0.05);
       glide(t ?? (dir > 0 ? tl.duration() : 0));
     };
-    vp.addEventListener("touchstart", (e) => { if (document.body.matches(".drawing, .exploring")) return; y0 = e.touches[0].clientY; x0 = e.touches[0].clientX; t0 = Date.now(); }, { passive: true });
+    vp.addEventListener("touchstart", (e) => { if (document.body.matches(".exploring")) return; y0 = e.touches[0].clientY; x0 = e.touches[0].clientX; t0 = Date.now(); }, { passive: true });
     vp.addEventListener("touchend", (e) => {
       if (y0 == null) return; const t = e.changedTouches[0], dy = t.clientY - y0, dx = t.clientX - x0; y0 = null;
-      if (Math.abs(dy) > 40 && Math.abs(dy) > Math.abs(dx)) step(dy < 0 ? 1 : -1);
-      else if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1);
-      else if (Date.now() - t0 < 250 && !e.target.closest("button, a, .pile .n, .cmp, .video")) step(1); // a tap moves on too
+      if (Math.abs(dy) > 28 && Math.abs(dy) > Math.abs(dx)) step(dy < 0 ? 1 : -1);
+      else if (Math.abs(dx) > 36) step(dx < 0 ? 1 : -1);
+      else if (Date.now() - t0 < 240 && !e.target.closest("button, a, nav, .pile .n, .cmp, .video, .end")) step(1);
     }, { passive: true });
     $("[data-next]").addEventListener("click", (e) => { e.stopImmediatePropagation(); step(1); }, true);
     $("[data-prev]").addEventListener("click", (e) => { e.stopImmediatePropagation(); step(-1); }, true);
   }
-  ["wheel", "touchstart", "keydown"].forEach((ev) => addEventListener(ev, (e) => { if (playing && !auto.contains(e.target)) stopAuto(); }, { passive: true }));
+  ["wheel", "keydown"].forEach((ev) => addEventListener(ev, (e) => { if (playing && !auto.contains(e.target) && !dockAuto?.contains(e.target)) stopAuto(); }, { passive: true }));
 
-  /* ── the gate: film first, play the board, or walk it ── */
-  const gate = $("[data-gate]");
-  const choose = (how) => {
-    gsap.to(gate, { autoAlpha: 0, duration: 0.35, onComplete: () => (gate.hidden = true) });
+  const choose = (how, fromGate) => {
+    if (fromGate) {
+      releaseGate?.();
+      if (reduce) gate.hidden = true;
+      else gsap.to(gate, { autoAlpha: 0, duration: 0.25, onComplete: () => (gate.hidden = true) });
+    }
     if (!sound.on && how !== "walk") $("[data-sound]").click(); // film people want sound
-    if (how === "film") openFilm();
-    else { closeFilm(); if (how === "auto") startAuto(true); else lenis?.start(); }
+    if (how === "film") {
+      openFilm();
+      if (fromGate) $("[data-cinema-close]").focus({ preventScroll: true });
+    } else {
+      closeFilm(true);
+      if (how === "auto") startAuto(true);
+      else lenis?.start();
+      if (fromGate) $(how === "auto" ? "[data-auto-toggle]" : "[data-next]").focus({ preventScroll: true });
+    }
   };
-  $$("[data-choose]").forEach((b) => b.addEventListener("click", () => choose(b.dataset.choose)));
-  if (location.hash === "#walk") { gate.hidden = true; }
-  else {
-    lenis?.stop();
-    const stopGate = initGate(gate, { reduce });
-    $$("[data-choose]", gate).forEach((btn) => btn.addEventListener("click", () => setTimeout(stopGate, 400), { once: true }));
-  }
+  $$("[data-choose]").forEach((button) => button.addEventListener("click", () => choose(button.dataset.choose, gate.contains(button))));
 
   $$(".pile .n").forEach((n) => {
     let p = null;
@@ -718,7 +833,7 @@ function controls() {
 
   const btn = $("[data-sound]");
   btn.addEventListener("click", () => { const on = sound.toggle(); btn.setAttribute("aria-pressed", on); btn.setAttribute("aria-label", on ? "Sound on" : "Sound off"); });
-  initWall({ lenis }); startLive(); liveSentence($("[data-endlive]"));
+  startLive(); liveSentence($("[data-endlive]"));
 
   /* ── explore: after the walk, the board is yours to move and zoom ── */
   const vp = $("[data-viewport]"), chip = $("[data-explorechip]");

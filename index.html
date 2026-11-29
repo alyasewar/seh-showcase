@@ -6,10 +6,13 @@
 <title>The Board · Smart Exchange Hub</title>
 <meta name="description" content="How six students built Smart Exchange Hub: the brief, the branch visits, the ideas we rubbed out, the build, the film and the poster." />
 <link rel="icon" href="./brand/logo.svg" />
+<link rel="preload" href="./fonts/LoveYaLikeASister-Latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="./fonts/PlaypenSans-Latin.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="./fonts/Tabshoor.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="./fonts/Chilanka.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="./fonts/Underwood.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="./src/board.css" />
+<link rel="stylesheet" href="./src/gate.css" />
 </head>
 <body>
   <!-- graphite grain for pencil writing -->
@@ -22,7 +25,7 @@
   </svg>
 
   <header class="mast">
-    <a class="tape" href="./" aria-label="Smart Exchange Hub, back to the start"><img src="./brand/logo.svg" alt="" width="40" height="18" /><span>Smart Exchange Hub</span><em>poster day · 1 Dec</em></a>
+    <a class="tape" href="./" data-backcover aria-label="Smart Exchange Hub, back to the cover"><img src="./brand/logo.svg" alt="" width="40" height="18" /><span>Smart Exchange Hub</span><em>poster day / 1 Dec</em></a>
     <div class="right">
       <a class="hand-link" href="product/">the product<svg viewBox="0 0 120 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6 C 30 2, 60 9, 118 4"/></svg></a>
       <button class="snd" data-sound aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="w1" d="M16.5 9.5a3.5 3.5 0 0 1 0 5"/><path class="w2" d="M19 7a7 7 0 0 1 0 10"/><path class="x" d="M17 9.5l5 5M22 9.5l-5 5"/></svg></button>
@@ -30,80 +33,150 @@
     </div>
   </header>
   <div class="curtain" data-curtain><i></i><i></i><i></i><i></i><nav data-nav aria-label="Chapters"></nav></div>
-  <nav class="dock" data-dock aria-label="Walk the board and draw on it">
+  <nav class="dock" data-dock aria-label="Walk the board">
     <div class="dock-walk">
       <button class="dk" data-whole aria-label="Whole board"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5V20h-5v-5h-6v5H4z"/></svg></button>
       <button class="dk" data-prev aria-label="Previous chapter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></button>
-      <span class="now" data-chapter aria-live="polite">the napkin</span>
+      <div class="dock-nums" data-docknums aria-label="Jump to chapter"></div>
+      <span class="now" data-chapter aria-live="polite">the board</span>
       <button class="dk" data-next aria-label="Next chapter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
     </div>
-    <div class="dock-pens" data-dockpens></div>
     <div class="dock-end">
-      <button class="dk undo" data-undo aria-label="Undo the last stroke" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7 4 12l5 5"/><path d="M4 12h10a6 6 0 0 1 0 12h-2"/></svg></button>
-      <button class="dk star" data-wallopen aria-label="The wall: draw your thought and vote"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg></button>
+      <button class="dk-pill" data-dockauto aria-pressed="false" aria-label="Toggle auto-scroll">▶ auto</button>
     </div>
   </nav>
-  <p class="draw-hint" data-drawhint hidden>Drawing on the napkin · tap the pen again or press Esc to stop</p>
-  <div class="explore-chip" data-explorechip hidden><span>Exploring · drag to move · pinch or scroll to zoom</span><button data-exploreoff>Back to the walk</button></div>
+  <div class="explore-chip" data-explorechip hidden><span>Exploring / drag to move / pinch or scroll to zoom</span><button data-exploreoff>Back to the walk</button></div>
   <div class="grain" aria-hidden="true"></div>
-  <!-- the wall: visitors' drawings and the vote -->
-  <section class="wall" data-wall hidden aria-label="The wall">
-    <header class="wall-head">
-      <div>
-        <p class="wall-kick">the poster-day wall</p>
-        <h2>Draw your thought. <mark>Win the wall.</mark></h2>
-        <p class="wall-rules">Draw anything, sign it, pin it. Everyone votes with a heart. The three most-loved drawings go up at our stand on poster day.</p>
-        <p class="wall-live" data-wall-live></p>
-      </div>
-      <div class="wall-actions">
-        <button class="big-pin" data-compopen>Draw yours</button>
-        <div class="wall-sort" role="group" aria-label="Sort"><button data-sort="top" aria-pressed="true">Most loved</button><button data-sort="new" aria-pressed="false">Newest</button></div>
-        <button class="wall-x" data-wallclose aria-label="Close the wall">×</button>
-      </div>
-    </header>
-    <div class="wall-grid" data-wallgrid></div>
-  </section>
-  <div class="composer" data-composer hidden role="dialog" aria-modal="true" aria-label="Draw your thought">
-    <div class="comp-card">
-      <button class="wall-x" data-compclose aria-label="Close">×</button>
-      <p class="comp-prompt" data-prompt></p>
-      <div class="comp-paper" data-compaper><svg viewBox="0 0 600 600"></svg></div>
-      <div class="comp-tools"><div data-comppens></div><div class="comp-btns"><button type="button" data-compundo>undo</button><button type="button" data-compclear>start over</button></div></div>
-      <form>
-        <label>Your name or a nickname<input name="name" maxlength="24" required autocomplete="nickname" /></label>
-        <label>Your thought, in a line <span>(optional)</span><input name="thought" maxlength="140" /></label>
-        <p class="comp-msg" data-compmsg role="status"></p>
-        <button type="submit" class="big-pin">Pin it to the wall</button>
-        <p class="comp-fine">It goes up publicly, with your name as you typed it. Please keep it kind; we remove anything that isn't.</p>
-      </form>
-    </div>
-  </div>
   <div class="wash" data-wash aria-hidden="true"></div>
 
-  <!-- first thing a visitor from the QR code sees: a game title screen on the napkin -->
   <div class="gate" data-gate role="dialog" aria-modal="true" aria-labelledby="gate-title">
-    <div class="gate-grid" aria-hidden="true"></div>
-    <span class="gate-mark" aria-hidden="true">seh<i>.</i></span>
-    <span class="hello" aria-hidden="true">marhaba, visitor!</span>
-    <h1 class="gate-title" id="gate-title" aria-label="Smart Exchange Hub">
-      <span class="gate-hand">how six of us built</span>
-      <span class="plate p1"><svg class="blob" viewBox="0 0 900 300" preserveAspectRatio="none" aria-hidden="true"><path d="M70 160c-40-40 0-110 60-100 10-50 90-70 130-30 30-50 120-50 150 0 40-40 120-30 140 20 50-30 130 0 130 60 60 10 80 90 30 120 20 60-60 100-110 70-30 40-110 40-140 0-40 40-130 30-150-10-40 30-120 20-130-30-60 10-110-50-70-100z" /></svg><span class="t1">Smart Exchange</span></span>
-      <span class="plate p2"><svg class="burst" viewBox="0 0 900 360" preserveAspectRatio="none" aria-hidden="true"><path d="M60 40l170 70 40-60 90 60 120-80 60 80 150-60-30 110 220-30-150 110 150 140-210-40 30 80-130-50-60 70-90-70-110 60-20-80-180 50 80-110L20 220l120-50z" /></svg><span class="t2">HUB</span></span>
-      <svg class="flower f1" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="55" r="50"/><circle cx="145" cy="100" r="50"/><circle cx="100" cy="145" r="50"/><circle cx="55" cy="100" r="50"/><circle class="eye" cx="100" cy="100" r="16"/></svg>
-      <svg class="flower f2" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="55" r="50"/><circle cx="145" cy="100" r="50"/><circle cx="100" cy="145" r="50"/><circle cx="55" cy="100" r="50"/><circle class="eye" cx="100" cy="100" r="16"/></svg>
-    </h1>
-    <p class="gate-sub">A WPS desk game for six players. One record per company. No paper lost.</p>
-    <div class="gate-play" aria-label="How would you like to see it?">
-      <svg class="swoosh" viewBox="0 0 300 300" aria-hidden="true"><path d="M40 90 L240 40 M70 250 L260 140 M150 290 L270 230" /></svg>
-      <button class="play" data-choose="film" aria-label="Watch the film"><svg viewBox="0 0 200 200" aria-hidden="true"><path class="badge" d="M100 8l14 16 20-8 7 20 21 1-2 21 18 11-11 18 11 18-18 11 2 21-21 1-7 20-20-8-14 16-14-16-20 8-7-20-21-1 2-21-18-11 11-18-11-18 18-11-2-21 21-1 7-20 20 8z"/><path class="tri" d="M82 66l52 34-52 34z"/></svg></button>
-      <div class="gate-options">
-        <button class="opt primary" data-choose="film">Watch the film <span>2:21</span></button>
-        <button class="opt" data-choose="auto">Play the board <span>it scrolls itself</span></button>
-        <button class="opt" data-choose="walk">Walk it myself <span>scroll, drag, tap</span></button>
+    <div class="gate-riso-grain" aria-hidden="true"></div>
+    <div class="gate-sheet">
+      <div class="gate-prints" data-gate-prints aria-hidden="true"></div>
+      <header class="gate-mast">
+        <span class="gate-brand">
+          <span class="gate-logo-cut"><img src="./brand/logo.svg" alt="" width="44" height="20" /></span>
+          <span class="gate-meta">Capstone II / CIS 4923</span>
+        </span>
+        <span class="gate-facts" aria-hidden="true">345/345 checks / 0 SYMEX writes / 13 ADRs</span>
+        <span class="gate-day">
+          <svg class="gate-day-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.8 7.2L22 11l-7.2 2.8L12 21l-2.8-7.2L2 11l7.2-2.8z" /></svg>
+          Poster Day <time datetime="2026-12-01">1 Dec 2026</time>
+        </span>
+      </header>
+
+      <div class="gate-canvas">
+        <!-- LEFT/MAIN: Monumental Poster Type + Sculpted Non-Rectangular Action Objects -->
+        <div class="gate-typo">
+          <div class="gate-kicker">
+            <p class="gate-hand">how six of us built</p>
+            <svg class="gate-hand-arrow" viewBox="0 0 116 62" aria-hidden="true">
+              <path d="M 6 20 C 38 6, 78 12, 98 46" />
+              <path d="M 79 41 L 101 50 L 105 26" />
+            </svg>
+          </div>
+
+          <h1 class="gate-title" id="gate-title" tabindex="-1">
+            <span class="gate-top-row">
+              <span class="gate-line">Smart</span>
+              <button type="button" class="gate-stamp-btn" data-gate-stamper aria-label="Press the halftone rubber stamp to stamp a risograph ink mark on the cover">
+                <img class="gate-stamp-img" src="./cover/stamp-riso.webp" alt="" width="96" height="117" decoding="async" />
+                <span class="gate-stamp-hint" data-stamp-hint aria-hidden="true">press to stamp!</span>
+              </button>
+            </span>
+            <span class="gate-bottom-row">
+              <span class="gate-line">Exchange</span>
+              <span class="gate-hub-plate">
+                <svg class="gate-hub-burst" viewBox="0 0 360 156" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M18 32 L54 12 L104 24 L152 6 L208 22 L264 4 L310 26 L352 18 L342 66 L358 106 L320 132 L276 148 L224 134 L172 152 L118 136 L64 148 L22 128 L4 86 L24 58 Z" />
+                </svg>
+                <span class="gate-hub">Hub</span>
+              </span>
+            </span>
+          </h1>
+
+          <p class="gate-sub">
+            A student-built prototype for the City Exchange WPS desk — read-only beside SYMEX, one shared record, zero paper lost.
+          </p>
+
+          <!-- Sculpted Non-Rectangular Interactive Shapes with Luminous Silhouette Hover Glows -->
+          <div class="gate-sculpts" role="group" aria-label="Explore the showcase">
+            <!-- 1. Giant 18-point Serrated Vermilion Starburst Seal: Watch the film -->
+            <button type="button" class="gate-choice gate-starburst" data-choose="film" aria-label="Watch the film (2 minutes 21 seconds, English with Arabic subtitles)">
+              <svg class="gate-star-svg" viewBox="0 0 220 220" aria-hidden="true">
+                <path class="gate-glow gate-glow-outer" d="M110 6 L124 25 L146 13 L152 36 L177 32 L175 56 L199 61 L189 83 L210 96 L193 113 L208 133 L186 143 L194 167 L170 169 L169 194 L145 187 L136 210 L116 196 L100 214 L87 195 L64 206 L58 183 L33 187 L36 163 L12 158 L22 136 L2 123 L19 106 L4 86 L26 76 L18 52 L42 50 L43 25 L67 32 L76 9 L96 23 Z" />
+                <path class="gate-glow gate-glow-mid" d="M110 6 L124 25 L146 13 L152 36 L177 32 L175 56 L199 61 L189 83 L210 96 L193 113 L208 133 L186 143 L194 167 L170 169 L169 194 L145 187 L136 210 L116 196 L100 214 L87 195 L64 206 L58 183 L33 187 L36 163 L12 158 L22 136 L2 123 L19 106 L4 86 L26 76 L18 52 L42 50 L43 25 L67 32 L76 9 L96 23 Z" />
+                <path class="gate-glow gate-glow-inner" d="M110 6 L124 25 L146 13 L152 36 L177 32 L175 56 L199 61 L189 83 L210 96 L193 113 L208 133 L186 143 L194 167 L170 169 L169 194 L145 187 L136 210 L116 196 L100 214 L87 195 L64 206 L58 183 L33 187 L36 163 L12 158 L22 136 L2 123 L19 106 L4 86 L26 76 L18 52 L42 50 L43 25 L67 32 L76 9 L96 23 Z" />
+                <path class="gate-star-fill" d="M110 6 L124 25 L146 13 L152 36 L177 32 L175 56 L199 61 L189 83 L210 96 L193 113 L208 133 L186 143 L194 167 L170 169 L169 194 L145 187 L136 210 L116 196 L100 214 L87 195 L64 206 L58 183 L33 187 L36 163 L12 158 L22 136 L2 123 L19 106 L4 86 L26 76 L18 52 L42 50 L43 25 L67 32 L76 9 L96 23 Z" />
+                <defs>
+                  <path id="gate-film-ring" d="M 110, 110 m -67, 0 a 67,67 0 1,1 134,0 a 67,67 0 1,1 -134,0" />
+                </defs>
+                <text class="gate-star-ring" textLength="408" lengthAdjust="spacing">
+                  <textPath href="#gate-film-ring" startOffset="2%">WATCH THE FILM - 2:21 - EN + AR SUBS - </textPath>
+                </text>
+                <polygon class="gate-star-play" points="95,82 146,110 95,138" />
+              </svg>
+              <span class="gate-sr">Watch the film · 2:21</span>
+            </button>
+
+            <!-- 2. Sculpted Organic Wavy Gold Cloud: Play the board -->
+            <button type="button" class="gate-choice gate-cloud" data-choose="auto" aria-label="Play the board (autoplay)">
+              <svg class="gate-shape-bg" viewBox="0 0 230 112" preserveAspectRatio="none" aria-hidden="true">
+                <path class="gate-glow gate-glow-outer" d="M28 54 C14 32, 34 10, 66 16 C82 2, 122 2, 140 16 C172 6, 208 22, 206 50 C226 64, 214 96, 182 96 C164 110, 126 108, 108 98 C82 110, 44 106, 36 90 C10 92, 4 68, 28 54 Z" />
+                <path class="gate-glow gate-glow-mid" d="M28 54 C14 32, 34 10, 66 16 C82 2, 122 2, 140 16 C172 6, 208 22, 206 50 C226 64, 214 96, 182 96 C164 110, 126 108, 108 98 C82 110, 44 106, 36 90 C10 92, 4 68, 28 54 Z" />
+                <path class="gate-glow gate-glow-inner" d="M28 54 C14 32, 34 10, 66 16 C82 2, 122 2, 140 16 C172 6, 208 22, 206 50 C226 64, 214 96, 182 96 C164 110, 126 108, 108 98 C82 110, 44 106, 36 90 C10 92, 4 68, 28 54 Z" />
+                <path class="gate-shape-fill" d="M28 54 C14 32, 34 10, 66 16 C82 2, 122 2, 140 16 C172 6, 208 22, 206 50 C226 64, 214 96, 182 96 C164 110, 126 108, 108 98 C82 110, 44 106, 36 90 C10 92, 4 68, 28 54 Z" />
+              </svg>
+              <span class="gate-sculpt-inner">
+                <span class="gate-sculpt-label">Play the board</span>
+                <span class="gate-sculpt-meta" data-gate-autometa>guided autoplay ▶</span>
+              </span>
+            </button>
+
+            <!-- 3. Die-Cut Electric Cobalt Folder Tab: Walk it myself -->
+            <button type="button" class="gate-choice gate-tab-cut" data-choose="walk">
+              <svg class="gate-shape-bg" viewBox="0 0 226 106" preserveAspectRatio="none" aria-hidden="true">
+                <path class="gate-glow gate-glow-outer" d="M10 26 L22 10 L102 10 L118 26 L214 26 L220 96 L8 96 Z" />
+                <path class="gate-glow gate-glow-mid" d="M10 26 L22 10 L102 10 L118 26 L214 26 L220 96 L8 96 Z" />
+                <path class="gate-glow gate-glow-inner" d="M10 26 L22 10 L102 10 L118 26 L214 26 L220 96 L8 96 Z" />
+                <path class="gate-shape-fill" d="M10 26 L22 10 L102 10 L118 26 L214 26 L220 96 L8 96 Z" />
+                <circle class="gate-punch" cx="34" cy="58" r="7" />
+              </svg>
+              <span class="gate-sculpt-inner gate-tab-inner">
+                <span class="gate-sculpt-label">Walk it myself</span>
+                <span class="gate-sculpt-meta">scroll &amp; explore →</span>
+              </span>
+            </button>
+
+            <!-- 4. Octagonal Chalk Stamp Seal: GitHub -->
+            <a class="gate-choice gate-octa" href="https://github.com/alyasewar/wps-next" target="_blank" rel="noopener" aria-label="GitHub repository (opens in a new tab)">
+              <svg class="gate-shape-bg" viewBox="0 0 112 112" aria-hidden="true">
+                <polygon class="gate-glow gate-glow-outer" points="33,6 79,6 106,33 106,79 79,106 33,106 6,79 6,33" />
+                <polygon class="gate-glow gate-glow-mid" points="33,6 79,6 106,33 106,79 79,106 33,106 6,79 6,33" />
+                <polygon class="gate-glow gate-glow-inner" points="33,6 79,6 106,33 106,79 79,106 33,106 6,79 6,33" />
+                <polygon class="gate-shape-fill" points="33,6 79,6 106,33 106,79 79,106 33,106 6,79 6,33" />
+              </svg>
+              <span class="gate-octa-inner">
+                <img src="./cover/mark-github.svg" alt="" width="24" height="24" />
+                <span>GitHub ↗</span>
+              </span>
+            </a>
+          </div>
+        </div>
+
+        <!-- RIGHT: Floating Pastel Risograph/Halftone Centerpiece -->
+        <div class="gate-art">
+          <img class="gate-collage" src="./cover/hero-riso.webp" alt="Pastel risograph and halftone illustration of a buttercream and periwinkle folder, checklists, cobalt rubber stamp, blush paperclip, highlighter, and mist-teal payroll envelope" width="661" height="719" decoding="async" />
+        </div>
       </div>
+
+      <div class="gate-prints-tray" data-gate-tray aria-hidden="true"></div>
+
+      <footer class="gate-foot">
+        <span>City Exchange / Higher Colleges of Technology</span>
+        <span class="gate-foot-synth"><i aria-hidden="true"></i>Synthetic demo data only</span>
+      </footer>
     </div>
-    <div class="cursors" data-cursors aria-hidden="true"></div>
-    <footer class="gate-foot"><span>Capstone II · City Exchange · Higher Colleges of Technology</span><span>poster day, 1 Dec 2026 · synthetic data only</span></footer>
   </div>
 
   <!-- the film: a chaptered cinema that works in any orientation -->
@@ -148,22 +221,23 @@
       </div>
       <div class="end" data-end>
         <div class="card">
-          <canvas class="stamp3d" data-stamp3d width="220" height="220" aria-label="A 3D rubber stamp. Drag to spin it." role="img"></canvas>
-          <h2>That's the napkin.</h2>
-          <p>six of us, one record, from the first visit to poster day.</p>
+          <img class="end-stamp-img" src="./cover/stamp-riso.webp" alt="" width="88" height="107" decoding="async" />
+          <p class="end-kicker">Poster Day / 1 Dec 2026</p>
+          <h2>That's the board.</h2>
+          <p>Six of us, one record beside SYMEX — from the first branch visit to poster day.</p>
           <p class="end-live" data-endlive></p>
           <div class="row">
-            <button class="primary" data-compopen>Draw on the wall</button>
-            <button data-explore>Explore the board</button>
-            <button data-watch>Watch the film</button>
+            <button class="primary" data-watch>Watch the film</button>
+            <button class="secondary" data-explore>Explore the board</button>
+            <a class="mint" href="product/">See the product →</a>
           </div>
-          <p class="end-links"><button class="lnk" data-restart>back to the start</button> · <a href="product/">the product</a></p>
+          <p class="end-links"><button class="lnk" data-backcover>back to cover</button> / <button class="lnk" data-restart>replay board</button> / <a href="https://github.com/alyasewar/wps-next" target="_blank" rel="noopener">GitHub ↗</a></p>
         </div>
       </div>
       <div class="intro" data-intro>
         <div class="card">
           <h1>how six of us built<br /><b>Smart Exchange Hub</b></h1>
-          <p>Capstone II · Oct – Dec 2026 · scroll to follow the thread · turn the sound on</p>
+          <p>Capstone II / Oct – Dec 2026 / scroll or tap to follow the story / turn sound on</p>
         </div>
       </div>
     </div>

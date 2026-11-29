@@ -100,6 +100,12 @@ export function initCinema({ src, onJump, onOpen, onClose, onEnd }) {
     if (at) v.currentTime = at;
     v.play().catch(() => {});
   }
-  function close() { v.pause(); root.classList.remove("open"); pin.classList.remove("show"); onClose?.(); }
+  function close() {
+    if (!root.classList.contains("open")) return;
+    v.pause();
+    root.classList.remove("open");
+    pin.classList.remove("show");
+    onClose?.();
+  }
   return { open, close, video: v };
 }

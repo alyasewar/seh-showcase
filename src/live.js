@@ -13,7 +13,7 @@ const views = new Set();
 
 export function liveSentence(host) {
   host.classList.add("live");
-  host.innerHTML = `<scritto-flow>You're the <scritto-text data-k="you"></scritto-text> visitor. <span data-herel></span> This board has been opened <scritto-text data-k="visits"></scritto-text> times and poked at <scritto-text data-k="pokes"></scritto-text> times, and <scritto-text data-k="entries"></scritto-text> <span data-drw>drawings are</span> on the wall. You've been here for <scritto-text data-k="secs"></scritto-text>.</scritto-flow>`;
+  host.innerHTML = `<scritto-flow>You're the <scritto-text data-k="you"></scritto-text> visitor. <span data-herel></span> This board has been opened <scritto-text data-k="visits"></scritto-text> times and poked at <scritto-text data-k="pokes"></scritto-text> times. You've been here for <scritto-text data-k="secs"></scritto-text>.</scritto-flow>`;
   views.add(host); paint(); return host;
 }
 

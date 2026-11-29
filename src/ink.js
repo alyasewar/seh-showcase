@@ -9,8 +9,8 @@ export const TIPS = {
   fine: { label: "Pen", size: 3.6, thinning: 0.6, smoothing: 0.5, streamline: 0.45, opacity: 1 },
 };
 export const INKS = [
-  ["#6b5446", "Brown"], ["#2f55d4", "Blue"], ["#3f9b5c", "Green"],
-  ["#f2c230", "Yellow"], ["#d9443a", "Red"],
+  ["#1e2d56", "Navy"], ["#284fb5", "Cobalt"], ["#4ea88a", "Mint"],
+  ["#f0be42", "Gold"], ["#e26d72", "Coral"],
 ];
 
 export function outline(s, scale = 1) {

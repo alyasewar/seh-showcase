@@ -148,8 +148,8 @@ export const ITEMS = [
   // 11 · close
   { t: "mk", ch: "c11", x: 4600, y: 4340, size: 120, color: "blue", text: "1 Dec · poster day" },
   { t: "mk", ch: "c11", x: 4600, y: 4590, size: 52, color: "black", text: "Thank you, City Exchange, and Dr. Zakea Ilagure." },
-  { t: "link", ch: "c11", x: 4400, y: 4840, text: "Watch the film →", href: "#watch" },
-  { t: "link", ch: "c11", x: 4880, y: 4840, text: "The product →", href: "product/" },
+  { t: "link", ch: "c11", x: 4360, y: 4840, text: "Watch the film →", href: "#watch", felt: "#f5b8bc" },
+  { t: "link", ch: "c11", x: 4920, y: 4840, text: "The product →", href: "product/", felt: "#b8d2fa" },
 
   // handwriting along the thread
   { t: "mk", ch: "c2", x: 1660, y: 560, size: 44, color: "blue", rot: -8, text: "so we went to see it" },

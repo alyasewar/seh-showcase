@@ -1,0 +1,800 @@
+@font-face {
+  font-family: "Playpen Sans";
+  src: url("../fonts/PlaypenSans-Latin.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Love Ya Like A Sister";
+  src: url("../fonts/LoveYaLikeASister-Latin.woff2") format("woff2");
+  font-display: swap;
+}
+
+.gate {
+  /* Soft pastel risograph palette matching hero-riso.webp, stamp-riso.webp & the hub's Today screen — zero purple, zero gradients */
+  --g-ground: #fbf7ef;
+  --g-white: #ffffff;
+  --g-rule: #ded5c3;
+  --g-ink: #1e2d56;
+  --g-ink-soft: #525d78;
+  --g-cobalt: #284fb5;
+  --g-sky: #c8dcfa;
+  --g-sky-glow: #6e9ff8;
+  --g-coral: #e26d72;
+  --g-coral-soft: #f5c3be;
+  --g-coral-glow: #f2858a;
+  --g-butter: #fae494;
+  --g-butter-glow: #f4c842;
+  --g-teal: #cfe7ea;
+  --g-teal-glow: #7bc4ce;
+  --g-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background-color: var(--g-ground);
+  background-image: url("../cover/riso-paper.png");
+  background-size: 320px 320px;
+  color: var(--g-ink);
+  font-family: var(--f-text);
+}
+
+.gate[hidden] {
+  display: none;
+}
+
+/* Stationary risograph ink-stipple & fine screenprint tooth overlay (pure static PNG alpha — zero filters or blend modes) */
+.gate-riso-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: url("../cover/riso-grain.png") 0 0 / 320px 320px repeat;
+}
+
+/* Layer for user-stamped vintage prints (positioned relative to .gate-sheet so stamps scroll cleanly with content and never overlap controls) */
+.gate-prints {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.gate-inkprint {
+  position: absolute;
+  left: var(--px, 50%);
+  top: var(--py, 50%);
+  transform: translate(-50%, -50%) rotate(var(--pr, -8deg));
+  pointer-events: none;
+}
+
+.gate-inkprint img {
+  display: block;
+  inline-size: var(--ps, 162px);
+  block-size: auto;
+  opacity: var(--po, 0.94);
+}
+
+.gate-inkprint-postage img {
+  box-shadow: 0 3px 10px -4px rgba(30, 45, 86, 0.22);
+}
+
+/* Mobile-only neat collector tray if screen margins are too narrow for free margin stamps */
+.gate-prints-tray {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  padding-block: 4px;
+}
+
+.gate-prints-tray:empty {
+  display: none;
+}
+
+.gate-prints-tray .gate-inkprint {
+  position: relative;
+  left: auto;
+  top: auto;
+  transform: rotate(var(--pr, -4deg));
+}
+
+.gate-prints-tray .gate-inkprint img {
+  inline-size: 112px;
+}
+
+.gate-sheet {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  gap: clamp(10px, 1.8vh, 22px);
+  max-inline-size: 1440px;
+  min-block-size: 100svh;
+  margin-inline: auto;
+  padding: clamp(14px, 2vh, 22px) clamp(18px, 3.6vw, 52px) clamp(12px, 1.6vh, 18px);
+}
+
+.gate-mast,
+.gate-canvas,
+.gate-prints-tray,
+.gate-foot {
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Masthead & Footer: crisp editorial gallery print rules ── */
+.gate-mast,
+.gate-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 20px;
+  font: 400 clamp(12px, 0.92vw, 13.5px)/1.25 var(--f-label);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.gate-mast {
+  padding-block-end: 10px;
+  border-block-end: 1.5px solid var(--g-rule);
+}
+
+.gate-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.gate-logo-cut {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  background: var(--g-white);
+  border: 1.5px solid var(--g-ink);
+  clip-path: polygon(3% 0%, 97% 3%, 100% 94%, 95% 100%, 2% 97%, 0% 8%);
+}
+
+.gate-logo-cut img {
+  display: block;
+  object-fit: contain;
+}
+
+.gate-meta {
+  color: var(--g-ink-soft);
+}
+
+.gate-facts {
+  color: var(--g-cobalt);
+}
+
+.gate-day {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--g-ink);
+}
+
+.gate-day time {
+  color: var(--g-coral);
+  font-weight: 600;
+}
+
+.gate-day-star {
+  inline-size: 16px;
+  block-size: 16px;
+  fill: var(--g-coral);
+}
+
+/* ── Main Asymmetric Print-Gallery Stage (optically centered inward) ── */
+.gate-canvas {
+  display: grid;
+  grid-template-columns: minmax(0, 1.16fr) minmax(300px, 0.84fr);
+  align-items: center;
+  gap: clamp(16px, 2.8vw, 44px);
+  inline-size: 100%;
+  max-inline-size: 1240px;
+  margin-inline: auto;
+  min-inline-size: 0;
+}
+
+/* ── LEFT: Unified Monumental Title + Halftone Click-to-Stamp + Sculpted Controls ── */
+.gate-typo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-inline-start: clamp(0px, 2.4vw, 34px);
+  min-inline-size: 0;
+}
+
+.gate-kicker {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-block-end: 6px;
+  transform: rotate(-2deg);
+}
+
+.gate-hand {
+  margin: 0;
+  color: var(--g-cobalt);
+  font: 400 clamp(23px, 2.6vw, 37px)/1.12 "Playpen Sans", cursive;
+}
+
+/* Big, bold, unmistakable curved coral-rose arrow right after "built" */
+.gate-hand-arrow {
+  inline-size: clamp(72px, 7.6vw, 110px);
+  block-size: auto;
+  margin-block-start: 4px;
+  flex: none;
+  overflow: visible;
+}
+
+.gate-hand-arrow path {
+  fill: none;
+  stroke: var(--g-coral);
+  stroke-width: 5.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Exact same display font likeness: Love Ya Like A Sister — SMART / EXCHANGE HUB unified */
+.gate-title {
+  margin: 0;
+  font: 400 clamp(40px, min(5.5vw, 9.2vh), 84px)/0.95 "Love Ya Like A Sister", var(--f-display);
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+  color: var(--g-ink);
+}
+
+.gate-title:focus {
+  outline: none;
+}
+
+.gate-top-row,
+.gate-bottom-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+}
+
+.gate-bottom-row {
+  margin-block-start: 10px;
+}
+
+.gate-line {
+  display: inline-block;
+}
+
+.gate-hub-plate {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  padding: 0.04em 0.24em 0.06em;
+  isolation: isolate;
+  transform: rotate(-2.5deg);
+}
+
+.gate-hub-burst {
+  position: absolute;
+  inset: -12% -14% -12% -12%;
+  inline-size: 126%;
+  block-size: 124%;
+  z-index: -1;
+  fill: var(--g-butter);
+  stroke: var(--g-ink);
+  stroke-width: 3.6;
+  stroke-linejoin: round;
+}
+
+.gate-hub {
+  display: inline-block;
+  line-height: 0.94;
+  color: var(--g-cobalt);
+}
+
+/* Interactive Halftone Risograph Rubber Stamp Button beside SMART */
+.gate-stamp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 6px;
+  margin-block: -4px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  text-transform: none;
+  letter-spacing: 0;
+  transition: transform 180ms var(--g-ease);
+}
+
+.gate-stamp-btn:focus-visible {
+  outline: 2.5px solid var(--g-cobalt);
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+
+.gate-stamp-img {
+  display: block;
+  inline-size: clamp(72px, 6.8vw, 98px);
+  block-size: auto;
+  transform: rotate(-8deg);
+  transition: transform 180ms var(--g-ease);
+}
+
+.gate-stamp-hint {
+  font: 400 14px/1.15 "Playpen Sans", cursive;
+  color: var(--g-coral);
+  white-space: nowrap;
+  transform: rotate(-4deg);
+  transition: color 160ms var(--g-ease);
+}
+
+@media (hover: hover) {
+  .gate-stamp-btn:hover .gate-stamp-img {
+    transform: rotate(-2deg) translateY(-4px) scale(1.06);
+  }
+  .gate-stamp-btn:hover .gate-stamp-hint {
+    color: var(--g-cobalt);
+  }
+}
+
+.gate-stamp-btn:active .gate-stamp-img {
+  transform: rotate(3deg) translateY(5px) scale(0.95);
+}
+
+.gate-sub {
+  max-inline-size: 50ch;
+  margin: clamp(14px, 2.2vh, 22px) 0 0;
+  color: var(--g-ink-soft);
+  font-size: clamp(15px, 1.2vw, 18px);
+  line-height: 1.44;
+  text-wrap: pretty;
+}
+
+/* ── Sculpted Non-Rectangular Action Cluster with Pastel Luminous Hover Glows ── */
+.gate-sculpts {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: clamp(10px, 1.4vw, 20px);
+  margin-block-start: clamp(16px, 2.4vh, 28px);
+}
+
+.gate-choice {
+  position: relative;
+  border: 0;
+  background: none;
+  padding: 0;
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 200ms var(--g-ease);
+}
+
+.gate-choice:focus-visible {
+  outline: 3px solid var(--g-cobalt);
+  outline-offset: 8px;
+}
+
+.gate-sr {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* Multi-layer pure-SVG silhouette glow aura (zero CSS filters, zero ghosting!) */
+.gate-glow {
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms var(--g-ease);
+}
+
+.gate-glow-inner { stroke-width: 12; }
+.gate-glow-mid { stroke-width: 24; }
+.gate-glow-outer { stroke-width: 38; }
+
+@media (hover: hover) {
+  .gate-choice:hover .gate-glow-inner,
+  .gate-choice:focus-visible .gate-glow-inner { opacity: 0.62; }
+
+  .gate-choice:hover .gate-glow-mid,
+  .gate-choice:focus-visible .gate-glow-mid { opacity: 0.34; }
+
+  .gate-choice:hover .gate-glow-outer,
+  .gate-choice:focus-visible .gate-glow-outer { opacity: 0.16; }
+}
+
+/* 1. Giant 18-point Serrated Coral-Rose Starburst Seal: Watch the film */
+.gate-starburst {
+  inline-size: clamp(128px, 12vw, 172px);
+  block-size: clamp(128px, 12vw, 172px);
+  flex: none;
+  transform: rotate(-5deg);
+}
+
+.gate-star-svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+}
+
+.gate-starburst .gate-glow {
+  stroke: var(--g-coral-glow);
+}
+
+.gate-star-fill {
+  fill: var(--g-coral);
+  stroke: var(--g-ink);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  transition: fill 180ms var(--g-ease), stroke 180ms var(--g-ease);
+}
+
+.gate-star-ring {
+  fill: var(--g-white);
+  font: 700 12.5px/1 var(--f-text);
+  letter-spacing: 0.1em;
+}
+
+.gate-star-play {
+  fill: var(--g-butter);
+  stroke: var(--g-ink);
+  stroke-width: 2.8;
+  stroke-linejoin: round;
+}
+
+@media (hover: hover) {
+  .gate-starburst:hover:not(:active) {
+    transform: rotate(3deg) scale(1.07);
+  }
+  .gate-starburst:hover .gate-star-fill {
+    fill: #ed7b80;
+    stroke: var(--g-cobalt);
+  }
+}
+
+.gate-starburst:active {
+  transform: rotate(-2deg) scale(0.96);
+}
+
+/* Shared SVG silhouette container for Cloud, Folder Tab, Octagon */
+.gate-shape-bg {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.gate-sculpt-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  text-align: center;
+}
+
+.gate-sculpt-label {
+  font: 750 clamp(15px, 1.22vw, 18px)/1.1 var(--f-text);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.gate-sculpt-meta {
+  font: 400 12px/1.15 var(--f-label);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+/* 2. Organic Wavy Buttercream Cloud: Play the board */
+.gate-cloud {
+  inline-size: clamp(154px, 13.6vw, 198px);
+  block-size: clamp(82px, 7.2vw, 100px);
+  flex: none;
+  display: grid;
+  place-items: center;
+  color: var(--g-ink);
+  transform: rotate(2.5deg);
+}
+
+.gate-cloud .gate-glow {
+  stroke: var(--g-butter-glow);
+}
+
+.gate-cloud .gate-shape-fill {
+  fill: var(--g-butter);
+  stroke: var(--g-ink);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  transition: fill 180ms var(--g-ease), stroke 180ms var(--g-ease);
+}
+
+@media (hover: hover) {
+  .gate-cloud:hover:not(:active) {
+    transform: rotate(-1.5deg) translateY(-4px) scale(1.05);
+  }
+  .gate-cloud:hover .gate-shape-fill {
+    fill: #ffeda8;
+    stroke: var(--g-coral);
+  }
+}
+
+.gate-cloud:active {
+  transform: rotate(1deg) scale(0.97);
+}
+
+/* 3. Die-Cut Periwinkle Sky Folder Tab: Walk it myself */
+.gate-tab-cut {
+  inline-size: clamp(160px, 14vw, 204px);
+  block-size: clamp(78px, 6.8vw, 94px);
+  flex: none;
+  display: grid;
+  place-items: center;
+  color: var(--g-ink);
+  transform: rotate(-2deg);
+}
+
+.gate-tab-cut .gate-glow {
+  stroke: var(--g-sky-glow);
+}
+
+.gate-tab-cut .gate-shape-fill {
+  fill: var(--g-sky);
+  stroke: var(--g-ink);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  transition: fill 180ms var(--g-ease), stroke 180ms var(--g-ease);
+}
+
+.gate-tab-cut .gate-punch {
+  fill: var(--g-ground);
+  stroke: var(--g-ink);
+  stroke-width: 2.2;
+}
+
+.gate-tab-inner {
+  padding-block-start: 14px;
+  padding-inline-start: 20px;
+}
+
+.gate-tab-cut .gate-sculpt-meta {
+  color: var(--g-cobalt);
+}
+
+@media (hover: hover) {
+  .gate-tab-cut:hover:not(:active) {
+    transform: rotate(1deg) translateY(-4px) scale(1.05);
+  }
+  .gate-tab-cut:hover .gate-shape-fill {
+    fill: #dce9ff;
+    stroke: var(--g-cobalt);
+  }
+}
+
+.gate-tab-cut:active {
+  transform: rotate(-1deg) scale(0.97);
+}
+
+/* 4. Sculpted Octagonal Mist-Teal Stamp Medallion: GitHub */
+.gate-octa {
+  inline-size: clamp(78px, 6.8vw, 96px);
+  block-size: clamp(78px, 6.8vw, 96px);
+  flex: none;
+  display: grid;
+  place-items: center;
+  color: var(--g-ink);
+  transform: rotate(5deg);
+}
+
+.gate-octa .gate-glow {
+  stroke: var(--g-teal-glow);
+}
+
+.gate-octa .gate-shape-fill {
+  fill: var(--g-teal);
+  stroke: var(--g-ink);
+  stroke-width: 2.6;
+  stroke-linejoin: round;
+  transition: fill 180ms var(--g-ease), stroke 180ms var(--g-ease);
+}
+
+.gate-octa-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  font: 600 12px/1 var(--f-label);
+  text-transform: uppercase;
+}
+
+.gate-octa-inner img {
+  display: block;
+  inline-size: 24px;
+  block-size: 24px;
+}
+
+@media (hover: hover) {
+  .gate-octa:hover:not(:active) {
+    transform: rotate(-4deg) translateY(-4px) scale(1.07);
+  }
+  .gate-octa:hover .gate-shape-fill {
+    fill: #e0f2f4;
+    stroke: var(--g-cobalt);
+  }
+}
+
+.gate-octa:active {
+  transform: rotate(2deg) scale(0.96);
+}
+
+/* ── RIGHT: Floating Pastel Risograph/Halftone Art ── */
+.gate-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-inline-size: 0;
+}
+
+.gate-collage {
+  display: block;
+  inline-size: min(100%, 520px);
+  max-block-size: min(64vh, 520px);
+  block-size: auto;
+  object-fit: contain;
+}
+
+/* ── Footer ── */
+.gate-foot {
+  padding-block-start: 10px;
+  border-block-start: 1.5px solid var(--g-rule);
+  color: var(--g-ink-soft);
+}
+
+.gate-foot-synth {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--g-ink);
+}
+
+.gate-foot-synth i {
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: 50%;
+  background: var(--g-coral);
+  display: inline-block;
+}
+
+/* ── Tablet & Narrow Desktop (<= 1040px) ── */
+@media (max-width: 1040px) {
+  .gate-facts {
+    display: none;
+  }
+
+  .gate-canvas {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .gate-typo {
+    align-items: center;
+    text-align: center;
+    padding-inline-start: 0;
+  }
+
+  .gate-top-row,
+  .gate-bottom-row,
+  .gate-sculpts {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .gate-art {
+    padding-block-end: 8px;
+  }
+
+  .gate-collage {
+    inline-size: min(82vw, 380px);
+    max-block-size: 360px;
+  }
+}
+
+/* ── Mobile Phones (<= 620px) ── */
+@media (max-width: 620px) {
+  .gate-sheet {
+    padding: 12px 14px 18px;
+    gap: 14px;
+  }
+
+  .gate-meta {
+    display: none;
+  }
+
+  .gate-hand-arrow {
+    inline-size: 56px;
+  }
+
+  .gate-title {
+    font-size: clamp(36px, 11.4vw, 60px);
+  }
+
+  .gate-stamp-img {
+    inline-size: 64px;
+  }
+
+  .gate-sub {
+    font-size: 15px;
+  }
+
+  .gate-starburst {
+    inline-size: 128px;
+    block-size: 128px;
+  }
+
+  .gate-cloud {
+    inline-size: 158px;
+    block-size: 82px;
+  }
+
+  .gate-tab-cut {
+    inline-size: 166px;
+    block-size: 78px;
+  }
+
+  .gate-octa {
+    inline-size: 78px;
+    block-size: 78px;
+  }
+
+  .gate-collage {
+    inline-size: min(76vw, 290px);
+  }
+
+  .gate-foot {
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gate-choice,
+  .gate-glow,
+  .gate-stamp-btn,
+  .gate-stamp-img {
+    transition: none;
+  }
+
+  .gate-starburst:hover:not(:active),
+  .gate-starburst:active,
+  .gate-cloud:hover:not(:active),
+  .gate-cloud:active,
+  .gate-tab-cut:hover:not(:active),
+  .gate-tab-cut:active,
+  .gate-octa:hover:not(:active),
+  .gate-octa:active,
+  .gate-stamp-btn:hover .gate-stamp-img,
+  .gate-stamp-btn:active .gate-stamp-img {
+    transform: none;
+  }
+}

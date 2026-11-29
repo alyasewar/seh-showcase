@@ -6,7 +6,7 @@ import { paperConfetti } from "./extras.js";
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const NS = "http://www.w3.org/2000/svg", SIZE = 600;
-const NOTES = ["#fbe48a", "#f9cbc0", "#d4e3fb", "#d9ecd0", "#fbf9f4"];
+const NOTES = ["#c8dcfa", "#f6c4c2", "#c9e7de", "#fad6b4", "#fae494"];
 const PROMPTS = ["What would you never want to lose on paper again?", "Draw your bank on salary day.", "One thing your WPS desk should know.", "Draw the six of us. Be kind.", "What should we build next?"];
 let MOD = ""; try { MOD = localStorage.getItem("seh-mod") || ""; } catch {}
 const voted = new Set((() => { try { return JSON.parse(localStorage.getItem("seh-voted") || "[]"); } catch { return []; } })());
