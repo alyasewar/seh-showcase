@@ -503,7 +503,7 @@ function enter(el, d, n, tl, at) {
 }
 
 /* ── one scrubbed timeline follows the thread across the board ── */
-const NAMES = { end: "poster day", all: "the board", c1: "1 · the brief", c2: "2 · the branch", c3: "3 · the name", c4: "4 · the cloud", c4b: "4 · the stack", c5: "5 · usable", c6: "6 · redraw", c7: "7 · the team", c8: "8 · the build", c9: "9 · the film", c10: "10 · the poster", c10b: "10 · the poster", c11: "11 · poster day" };
+const NAMES = { end: "the end", all: "the board", c1: "1 · the brief", c2: "2 · the branch", c3: "3 · the name", c4: "4 · the cloud", c4b: "4 · the stack", c5: "5 · usable", c6: "6 · redraw", c7: "7 · the team", c8: "8 · the build", c9: "9 · the film", c10: "10 · the poster", c10b: "10 · the poster", c11: "11 · poster day" };
 let tl, marks = [], views = [];
 function label() {
   const now = tl.time(); let id = STOPS[0].id;

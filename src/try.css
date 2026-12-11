@@ -1,0 +1,41 @@
+@font-face { font-family: "Love Ya Like A Sister"; src: url("../fonts/LoveYaLikeASister-Latin.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Underwood"; src: url("../fonts/Underwood.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Switzer"; src: url("../fonts/Switzer-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
+:root { --ground: #fbf7ef; --rule: #ded5c3; --ink: #1e2d56; --soft: #525d78; --cobalt: #284fb5; --coral: #e26d72; --butter: #fae494; --sky: #c8dcfa; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 400 18px/1.55 Switzer, system-ui, sans-serif; }
+a { color: var(--cobalt); }
+a:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 4px; }
+
+.top, .foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px clamp(20px, 4vw, 52px); font: 400 13px/1 Underwood, monospace; text-transform: uppercase; color: var(--soft); }
+.top { border-block-end: 1.5px solid var(--rule); }
+.foot { border-block-start: 1.5px solid var(--rule); margin-block-start: 64px; }
+.back { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; }
+.back img { background: #fff; padding: 6px 8px; border: 1.5px solid var(--ink); border-radius: 4px; box-sizing: content-box; }
+
+main { inline-size: min(1120px, 100% - 40px); margin-inline: auto; padding-block-start: 48px; }
+.hand { font: 400 30px/1 "Love Ya Like A Sister", cursive; color: var(--cobalt); margin: 0 0 8px; }
+h1 { font: 700 clamp(48px, 7vw, 88px)/1 Switzer; letter-spacing: -0.03em; margin: 0 0 16px; }
+.lede { font-size: 21px; color: var(--soft); max-inline-size: 620px; margin: 0 0 40px; }
+
+.steps { list-style: none; margin: 0 0 48px; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.steps li { display: flex; gap: 16px; align-items: flex-start; background: #fff; border: 2px solid var(--ink); border-radius: 12px; padding: 20px; }
+.steps b { flex: none; inline-size: 40px; block-size: 40px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; font: 700 18px/1 Switzer; }
+.steps li:nth-child(1) { background: var(--sky); } .steps li:nth-child(2) { background: var(--butter); } .steps li:nth-child(3) { background: #f5c3be; }
+.steps h2 { font: 700 20px/1.2 Switzer; margin: 6px 0 6px; }
+.steps p { margin: 0; font-size: 16px; }
+
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.os h2 { font: 700 28px/1 Switzer; margin: 0 0 12px; }
+.os video { display: block; inline-size: 100%; aspect-ratio: 16 / 9; background: #f5f3ee; border: 2px solid var(--ink); border-radius: 12px; }
+.get { display: inline-block; margin-block: 16px 8px; padding: 14px 22px; border-radius: 10px; background: var(--ink); color: #fff; font-weight: 600; text-decoration: none; }
+.get:hover { background: var(--cobalt); }
+.small { font-size: 15px; color: var(--soft); margin: 0; }
+
+.notes { margin-block-start: 48px; border-block-start: 1.5px solid var(--rule); padding-block-start: 24px; }
+.notes h2 { font: 700 24px/1 Switzer; margin: 0 0 12px; }
+.notes ul { margin: 0; padding-inline-start: 20px; color: var(--soft); }
+.notes li + li { margin-block-start: 6px; }
+
+@media (max-width: 860px) { .steps, .pair { grid-template-columns: 1fr; } }

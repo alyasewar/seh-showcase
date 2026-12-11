@@ -969,3 +969,11 @@
     transform: none;
   }
 }
+
+/* 7. OneDrive seal: the same octagon, butter instead of teal */
+.gate-octa-cloud { transform: rotate(-4deg); }
+.gate-octa-cloud .gate-glow { stroke: var(--g-butter-glow); }
+.gate-octa-cloud .gate-shape-fill { fill: var(--g-butter); }
+@media (hover: hover) {
+  .gate-octa-cloud:hover .gate-shape-fill { fill: #fdeeb8; }
+}
