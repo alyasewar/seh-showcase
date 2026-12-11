@@ -33,9 +33,20 @@ h1 { font: 700 clamp(48px, 7vw, 88px)/1 Switzer; letter-spacing: -0.03em; margin
 .get:hover { background: var(--cobalt); }
 .small { font-size: 15px; color: var(--soft); margin: 0; }
 
+.roles { margin-block-start: 64px; }
+.roles h2 { font: 700 clamp(28px, 4vw, 40px)/1.1 Switzer; letter-spacing: -0.02em; margin: 0 0 8px; }
+.role-grid { display: grid; grid-template-columns: 300px 1fr; gap: 24px; align-items: start; margin-block: 20px 12px; }
+.role-picks { display: grid; gap: 8px; }
+.role-picks button { display: grid; gap: 4px; text-align: start; font: 400 15px/1.4 Switzer; color: var(--soft); background: #fff; border: 2px solid var(--rule); border-radius: 12px; padding: 14px 16px; cursor: pointer; }
+.role-picks b { font: 700 18px/1.2 Switzer; color: var(--ink); }
+.role-picks button:hover { border-color: var(--ink); }
+.role-picks button[aria-pressed="true"] { border-color: var(--ink); background: var(--butter); color: var(--ink); }
+.role-picks button:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 2px; }
+.role-shot { display: block; inline-size: 100%; block-size: auto; border: 2px solid var(--ink); border-radius: 12px; background: #fff; }
+
 .notes { margin-block-start: 48px; border-block-start: 1.5px solid var(--rule); padding-block-start: 24px; }
 .notes h2 { font: 700 24px/1 Switzer; margin: 0 0 12px; }
 .notes ul { margin: 0; padding-inline-start: 20px; color: var(--soft); }
 .notes li + li { margin-block-start: 6px; }
 
-@media (max-width: 860px) { .steps, .pair { grid-template-columns: 1fr; } }
+@media (max-width: 860px) { .steps, .pair, .role-grid { grid-template-columns: 1fr; } }

@@ -22,7 +22,7 @@
     <ol class="steps">
       <li><b>1</b><div><h2>Install Docker Desktop</h2><p>It is free. Install it and open it once. <a href="https://www.docker.com/products/docker-desktop/" target="_blank" rel="noopener">Get Docker Desktop ↗</a></p></div></li>
       <li><b>2</b><div><h2>Install the hub</h2><p>Click the download button for your laptop below, then open the file.</p></div></li>
-      <li><b>3</b><div><h2>Open it and pick a role</h2><p>It sets itself up, then asks who you want to be: teller, client manager, compliance officer, branch manager or admin. It opens already signed in.</p></div></li>
+      <li><b>3</b><div><h2>Open it and pick a role</h2><p>It sets itself up and shows how far it has got. Then pick who you want to be. No password.</p></div></li>
     </ol>
 
     <div class="pair">
@@ -40,13 +40,29 @@
       </section>
     </div>
 
+    <section class="roles" aria-labelledby="roles-title">
+      <h2 id="roles-title">Pick a role, see their work</h2>
+      <p class="small">This is what the app opens for each person. Click one.</p>
+      <div class="role-grid">
+        <div class="role-picks" role="group" aria-label="Roles">
+          <button aria-pressed="true" data-role="teller" data-alt="Today: the list of work for the shift, with what is late first."><b>Teller</b><span>Reem opens on Today, the list of work for the shift.</span></button>
+          <button aria-pressed="false" data-role="client" data-alt="A company's case with the site visit form open."><b>Client manager</b><span>Joseph confirms the site visit. Nobody else can.</span></button>
+          <button aria-pressed="false" data-role="compliance" data-alt="A case waiting for review, with Approve case and Return for correction."><b>Compliance officer</b><span>Latifa approves a case, or returns it with a reason.</span></button>
+          <button aria-pressed="false" data-role="branch" data-alt="The same case after approval, with Record countersignature."><b>Branch manager</b><span>Imran countersigns the same case, once Latifa approves it.</span></button>
+          <button aria-pressed="false" data-role="admin" data-alt="The staff accounts and the role each one has."><b>Administrator</b><span>Creates staff accounts and gives each one a role.</span></button>
+        </div>
+        <img class="role-shot" src="./try/roles/teller.webp" width="1600" height="974" alt="Today: the list of work for the shift, with what is late first." />
+      </div>
+      <p class="small">These are pictures of the app. Install it to click around inside.</p>
+    </section>
+
     <section class="notes">
       <h2>Good to know</h2>
       <ul>
-        <li>The first start needs internet and can take about 10 minutes while it downloads. After that it opens in seconds.</li>
+        <li>The first start downloads about 650 MB. The app shows the percentage, the speed and the time left. After that it opens in seconds.</li>
         <li>You need 8 GB of memory and 10 GB of free space.</li>
         <li>Both warnings appear because the app is not signed with a paid certificate. It is a student project.</li>
-        <li>To switch roles inside the app, use the Hub menu, then Sign in as.</li>
+        <li>To switch roles inside the app, click Choose another role at the top. Back goes to the page before.</li>
         <li>The full <a href="./try/run-guide.pdf" target="_blank" rel="noopener">run guide (PDF)</a> covers the app and running from the source code, with the tour and the tests.</li>
         <li>The report, deck, poster, diagrams and test results are in the <a data-onedrive href="#" target="_blank" rel="noopener">OneDrive folder ↗</a>.</li>
         <li>The databases run in Docker on your laptop, so the records stay on your laptop.</li>
@@ -56,5 +72,6 @@
 
   <footer class="foot"><span>City Exchange / Higher Colleges of Technology</span><span>Synthetic data only</span></footer>
   <script type="module" src="./src/links.js"></script>
+  <script type="module" src="./src/roles.js"></script>
 </body>
 </html>
