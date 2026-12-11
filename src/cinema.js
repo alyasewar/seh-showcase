@@ -4,23 +4,25 @@
 // to the evidence on the board ("see it on the board") and back.
 
 export const CHAPTERS = [
-  { t: 0, name: "Salary day", note: "Before the hub: the file lives on WhatsApp and paper." },
-  { t: 39.2, name: "Did your file forget?", note: "The advert break." },
-  { t: 52.8, name: "Every morning starts here", note: "Today: what's late, what's due, which cards are ready." },
-  { t: 76.7, name: "Where, when, who", note: "The case asks the three questions." },
-  { t: 94.6, name: "Nobody signs their own work", note: "A branch manager countersigns." },
-  { t: 101.8, name: "Beside SYMEX", note: "It reads SYMEX and never writes to it." },
-  { t: 114.8, name: "Salaries. Today.", note: "The card reaches the right worker." },
-  { t: 122.1, name: "Call now!", note: "Actually, don't." },
+  { t: 0, name: "The WPS desk", note: "Documents chased over chat, blurry copies." },
+  { t: 11.9, name: "The lost promise", note: "Shift change. The card is never applied for." },
+  { t: 18.3, name: "Cards with only numbers", note: "Each worker searched by hand." },
+  { t: 34, name: "Smart Exchange Hub", note: "A web application for the WPS desk." },
+  { t: 38.6, name: "Beside SYMEX", note: "It reads through a read-only connector and never writes back." },
+  { t: 47, name: "One company, one record", note: "The company sends documents through a link." },
+  { t: 58.7, name: "One list per shift", note: "Re-KYC due, promises, cards to hand over." },
+  { t: 65.9, name: "Each role, its own actions", note: "Compliance approves. A manager countersigns." },
+  { t: 73.9, name: "What is at stake", note: "The annual charges report." },
+  { t: 80.9, name: "Our goal", note: "Find the right information. See what happens next." },
 ];
 
 // moments that link to the board; `board` is a chapter id on the napkin
 export const PINS = [
-  { from: 16.5, to: 27, text: "We saw this at the branch: a licence nineteen days out of date.", board: "c2", label: "the branch visit" },
-  { from: 52.8, to: 62, text: "This is the Today screen we built. Every number on it is counted, never estimated.", board: "c5", label: "making it usable" },
-  { from: 76.7, to: 90, text: "From a shelf of folders to one list: see the before and after.", board: "c6", label: "shelf to list" },
-  { from: 94.6, to: 101, text: "Thirteen decisions, each written down. The second signature was one of them.", board: "c8", label: "the build" },
-  { from: 101.8, to: 112, text: "Read-only views, polled. SYMEX is never written to; a check fails the build if anyone tries.", board: "c4b", label: "the stack" },
+  { from: 5.9, to: 11.5, text: "We saw this at the branch: documents going back and forth over chat.", board: "c2", label: "the branch visit" },
+  { from: 11.9, to: 18, text: "Each step waits for the one before. See where the time goes.", board: "cP", label: "where the time goes" },
+  { from: 38.6, to: 46.5, text: "Read-only views, polled. SYMEX is never written to; a check fails the build if anyone tries.", board: "c4b", label: "the stack" },
+  { from: 58.7, to: 65.5, text: "From a shelf of folders to one list: see the before and after.", board: "c6", label: "shelf to list" },
+  { from: 65.9, to: 73.5, text: "Thirteen decisions, each written down. The second signature was one of them.", board: "c8", label: "the build" },
 ];
 
 const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
@@ -31,7 +33,7 @@ export function initCinema({ src, onJump, onOpen, onClose, onEnd }) {
   const bar = $("[data-cinema-track]"), fill = $("[data-cinema-fill]"), now = $("[data-cinema-now]");
   const chap = $("[data-cinema-chapter]"), list = $("[data-cinema-list]"), pin = $("[data-cinema-pin]");
   const playBtn = $("[data-cinema-play]"), muteBtn = $("[data-cinema-mute]"), next = $("[data-cinema-next]");
-  let dur = 141, missing = false;
+  let dur = 90, missing = false;
 
   // chapter dots on the timeline, and the same chapters as a list
   CHAPTERS.forEach((c, i) => {

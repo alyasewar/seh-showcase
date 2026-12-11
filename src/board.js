@@ -117,7 +117,7 @@ const els = ITEMS.map((d, n) => {
     case "hl": el.dataset.felt = d.felt || FELT[feltN++ % FELT.length]; el.innerHTML = `<mark>${d.text}</mark>`; break;
     case "erase": el.style.fontSize = `${d.size}px`; el.innerHTML = `<span class="wrong"><span class="write">${d.wrong}</span></span><span class="right ${d.color} write">${d.right}</span>`; break;
     case "video":
-      el.innerHTML = `<video src="./film/teaser.mp4" poster="./film/poster.jpg" muted loop playsinline preload="metadata"></video><span class="tagline">preview · no sound</span><button class="play" aria-label="Play the film with sound"></button><div class="cap"><span>${d.cap}</span><span>English, Arabic subtitles</span></div>`;
+      el.innerHTML = `<video src="./film/teaser.mp4" poster="./film/poster.jpg" muted loop playsinline preload="metadata"></video><span class="tagline">preview · no sound</span><button class="play" aria-label="Play the film with sound"></button><div class="cap"><span>${d.cap}</span><span>English voice</span></div>`;
       break;
     case "strike": el.innerHTML = `<span class="write">${d.text}</span>`; break;
     case "receipt": el.innerHTML = `<h4>MERGED · github.com</h4>${d.lines.map((l) => `<p>${l}</p>`).join("")}`; break;
@@ -196,7 +196,7 @@ function sketch(el, d) {
 /* images arrive as a field of the project's numbers that ripples into the
    picture (after the pixel wave Sol made for the exhibit, redone as a scrubbed
    effect with our own figures) */
-const DIGITS = "345 49 94 13 30 22 2:21 0 6 ".split("");
+const DIGITS = "345 49 94 13 30 22 1:30 0 6 ".split("");
 function wave(el) {
   el.dataset.waved = "1";
   let img = el.querySelector("img");
@@ -503,7 +503,7 @@ function enter(el, d, n, tl, at) {
 }
 
 /* ── one scrubbed timeline follows the thread across the board ── */
-const NAMES = { end: "the end", all: "the board", c1: "1 · the brief", c2: "2 · the branch", c3: "3 · the name", c4: "4 · the cloud", c4b: "4 · the stack", c5: "5 · usable", c6: "6 · redraw", c7: "7 · the team", c8: "8 · the build", c9: "9 · the film", c10: "10 · the poster", c10b: "10 · the poster", c11: "11 · poster day" };
+const NAMES = { end: "the end", all: "the board", c1: "1 · Capstone I", cA1: "2 · Assignment I", c2: "3 · the branch", cP: "4 · where the time goes", cQ: "5 · cutting the wait", c3: "6 · the name", c4: "7 · the cloud", c4b: "7 · the stack", c5: "8 · usable", c6: "9 · redraw", c7: "10 · the team", c8: "11 · Assignment II", c9: "12 · Assignment III", c10: "13 · the poster", c10b: "13 · the poster", c11: "14 · the app" };
 let tl, marks = [], views = [];
 function label() {
   const now = tl.time(); let id = STOPS[0].id;
@@ -689,7 +689,7 @@ function controls() {
   /* ── the film, full screen ── */
   let closeFilmToBoard = false;
   const cinema = initCinema({
-    src: "./film/film-en.mp4",
+    src: "./film/pitch.mp4",
     onOpen: () => { stopAuto(); lenis?.stop(); $$(".video video").forEach((v) => v.pause()); },
     onClose: () => {
       if (closeFilmToBoard) {
