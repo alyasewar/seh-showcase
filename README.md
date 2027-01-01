@@ -43,7 +43,6 @@ flowchart LR
 - **It cannot write to SYMEX.** The connector's database login can read four views and nothing else. A test asks SQL Server what that login may do, and fails if anyone widens it.
 - **Nobody approves their own work.** A case goes through preparation, the company's signature, compliance and a countersignature. The server refuses if the person who prepared it tries to approve it.
 - **It would rather leave a blank than guess.** The document reader checks the check digits on an Emirates ID. If they don't add up, the field stays empty for a person to fill.
-- **Two people can't overwrite each other.** Every action locks the record, applies the rules and saves an event together.
 
 Built with Next.js, React, TypeScript, PostgreSQL, Prisma, SQL Server, Better Auth, Tailwind CSS, Docker and Electron.
 
@@ -54,7 +53,6 @@ Built with Next.js, React, TypeScript, PostgreSQL, Prisma, SQL Server, Better Au
 | Automated tests: unit, integration, browser and accessibility | 345 passed, 0 failed |
 | Reading 10 made-up ID and licence photos | 22 of 30 fields right, 8 left blank, **0 wrong** |
 | The approval and card rules, checked in every possible order with TLA+ | 9 of 9 checks behaved as expected |
-| Browser tests on GitHub, before and after splitting them across machines | From 1 of 6 runs passing to 6 of 6 |
 
 ## What it is not
 
@@ -79,14 +77,6 @@ The second part is what each of us presented. We shared the project itself, and 
 ## What is in this repository
 
 This is the **project board** we showed on poster day, not the hub's own code, which is private. The board is one large drawing you walk through by scrolling: the first brief, the branch visit, the ideas we dropped, the build, the film and the poster. Visitors could draw on a wall and vote.
-
-| Where | What |
-|---|---|
-| `index.html`, `src/board.js`, `src/board-data.js` | The board and everything pinned to it |
-| `src/gate.js`, `src/cinema.js` | The cover and the film |
-| `src/wall.js`, `src/live.js`, `api/` | The visitors' wall and its small server |
-| `try.html` | Download and setup for Mac and Windows |
-| `public/product/` | A copy of the hub's own front page |
 
 ```sh
 npm ci
